@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<!-- File: healthlanding.html (CSS & JS are embedded here as requested) -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PulseFit — Stronger Every Day.</title>
+  <meta name="description" content="PulseFit personal training: high-energy classes, smart programming, and results-driven coaching. Book a class or view the weekly schedule." />
+
+  <!-- Favicon (data URI) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='12' width='64' height='64' fill='%23121212'/%3E%3Cpath d='M10 36h10l6-20 8 44 7-24h13' stroke='%23e63946' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PulseFit — Stronger Every Day." />
+  <meta property="og:description" content="High-energy training that delivers. Book a class or view this week's schedule." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1600&auto=format&fit=crop" />
+  <meta property="og:url" content="https://pulsefit.example.com" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PulseFit — Stronger Every Day." />
+  <meta name="twitter:description" content="High-energy training that delivers. Book a class or view this week's schedule." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1600&auto=format&fit=crop" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Preload hero image -->
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1920&auto=format&fit=crop" imagesrcset="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1280&auto=format&fit=crop 1280w, https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1920&auto=format&fit=crop 1920w" imagesizes="100vw" />
+
+  <!-- JSON-LD LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "PulseFit",
+    "image": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1600&auto=format&fit=crop",
+    "description": "Personal training and group classes. Strength, HIIT, mobility.",
+    "address": { "@type": "PostalAddress", "streetAddress": "101 Training Ave", "addressLocality": "Austin", "addressRegion": "TX", "postalCode": "73301", "addressCountry": "US" },
+    "telephone": "+1-555-123-4567",
+    "openingHours": "Mo-Sa 06:00-21:00",
+    "url": "https://pulsefit.example.com",
+    "priceRange": "$$"
+  }
+  </script>
+
+  <style>
+    /* =========================
+       Design Tokens
+       ========================= */
+    :root{
+      --c-bg:#121212;          /* deep charcoal */
+      --c-red:#e63946;         /* vibrant red */
+      --c-white:#ffffff;       /* pure white */
+      --c-gray:#9ca3af;        /* gray accent */
+      --c-gray-2:#1b1b1b;
+      --radius-sm:10px;
+      --radius-md:14px;
+      --radius-lg:18px;
+      --shadow-sm:0 8px 24px rgba(0,0,0,.25);
+      --shadow-md:0 16px 38px rgba(0,0,0,.35);
+      --container:1200px;
+      --transition-fast:180ms ease;
+      --transition-med:240ms ease;
+    }
+
+    /* Motion preferences */
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+    }
+
+    /* Base */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Open Sans", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--c-white);
+      background:var(--c-bg);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    h1,h2,h3,.heading{font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial}
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
+    .container{width:min(100%, var(--container)); margin-inline:auto; padding-inline:20px}
+    .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Focus */
+    :focus-visible{outline:3px solid var(--c-red); outline-offset:3px; border-radius:8px}
+
+    /* Buttons */
+    .btn{display:inline-flex; align-items:center; justify-content:center; font-weight:800; letter-spacing:.2px; border:1.5px solid #262626; padding:12px 16px; border-radius:12px; transition:transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), color var(--transition-fast); cursor:pointer}
+    .btn--primary{background:var(--c-red); color:#fff; border-color:var(--c-red); box-shadow:var(--shadow-sm)}
+    .btn--primary:hover{transform:translateY(-2px); box-shadow:var(--shadow-md)}
+    .btn--ghost{background:transparent; color:#fff; border-color:#2b2b2b}
+    .btn--ghost:hover{transform:translateY(-2px); box-shadow:var(--shadow-sm)}
+    .btn--block{width:100%}
+
+    /* Header / Navbar */
+    .header{position:sticky; top:0; z-index:50; background:rgba(18,18,18,.5); backdrop-filter:saturate(1.1) blur(8px); transition:background var(--transition-med), box-shadow var(--transition-med)}
+    .header--solid{background:#121212; box-shadow:var(--shadow-sm)}
+    .nav{min-height:72px; display:flex; align-items:center; justify-content:space-between}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:900; letter-spacing:.3px}
+    .brand__logo{width:36px; height:36px; border-radius:10px; display:grid; place-items:center; background:#1a1a1a; border:1px solid #2a2a2a}
+    .nav__links{display:none; gap:16px; align-items:center; list-style:none; padding:0; margin:0}
+    @media (min-width:900px){.nav__links{display:flex}}
+    .nav__link{position:relative; padding:8px 4px; color:var(--c-gray); font-weight:700}
+    .nav__link::after{content:""; position:absolute; left:0; bottom:2px; width:0%; height:2px; background:var(--c-red); transition:width var(--transition-fast)}
+    .nav__link:hover,.nav__link:focus-visible{color:#fff}
+    .nav__link:hover::after{width:100%}
+
+    /* Section Base */
+    .section{padding: clamp(56px, 7vw, 100px) 0}
+    .section__head{margin-bottom:18px}
+    .eyebrow{color:var(--c-red); letter-spacing:.12em; text-transform:uppercase; font-weight:900; font-size:12px}
+    .title{font-size: clamp(24px, 4.8vw, 36px); margin:6px 0 10px}
+    .subtitle{color:var(--c-gray); max-width:72ch}
+
+    /* Hero */
+    .hero{position:relative; min-height:min(100svh, 900px); display:grid; align-items:center; overflow:hidden; isolation:isolate; background:#0f0f0f}
+    .hero__bg{position:absolute; inset:0; z-index:-2; background:center/cover no-repeat url("https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1920&auto=format&fit=crop"); transform:scale(1.06)}
+    .hero__overlay{position:absolute; inset:-20% -10%; background: conic-gradient(from 160deg at 30% 50%, rgba(230,57,70,.18), transparent 35%, rgba(230,57,70,.22)), radial-gradient(60% 60% at 70% 50%, rgba(255,255,255,.05), transparent); filter: blur(30px); opacity:.55; animation:pulse 8s ease-in-out infinite alternate; z-index:-1}
+    @keyframes pulse{from{transform:translateY(0)} to{transform:translateY(-10px)}}
+    .hero__content{padding: clamp(32px, 7vw, 96px) 0}
+    .hero__title{font-size: clamp(36px, 7vw, 72px); line-height:1.05; margin:10px 0; opacity:0; transform:translateY(16px)}
+    .hero__text{color:var(--c-gray); max-width:70ch; margin-bottom:18px; opacity:0; transform:translateY(16px)}
+    .hero__actions{display:flex; gap:12px; flex-wrap:wrap; opacity:0; transform:translateY(16px)}
+    .is-loaded .hero__title,.is-loaded .hero__text,.is-loaded .hero__actions{opacity:1; transform:translateY(0); transition:opacity 650ms ease, transform 650ms ease}
+
+    /* About */
+    .about__wrap{display:grid; grid-template-columns:1fr; gap:18px; margin-top:12px}
+    @media (min-width:980px){.about__wrap{grid-template-columns:1.1fr .9fr}}
+    .about__card{background:#141414; border:1px solid #1f1f1f; border-radius:16px; padding:18px; box-shadow:var(--shadow-sm)}
+    .about__portrait{border-radius:16px; overflow:clip; border:1px solid #1f1f1f; background:#0f0f0f; max-width: clamp(240px, 38vw, 420px); justify-self:end}
+    .about__list{display:grid; gap:6px; margin:10px 0 0 18px; color:var(--c-gray)}
+
+    /* Schedule */
+    .schedule{background:#0f0f0f}
+    .filter{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .filter__btn{padding:8px 12px; border-radius:999px; border:1px solid #2b2b2b; background:#151515; color:#fff; font-weight:700; cursor:pointer; transition:background var(--transition-fast), transform var(--transition-fast)}
+    .filter__btn[aria-pressed="true"]{background:var(--c-red); border-color:var(--c-red)}
+    .filter__btn:hover{transform:translateY(-2px)}
+    .classes{display:grid; grid-template-columns:1fr; gap:12px; margin-top:14px}
+    @media (min-width:780px){.classes{grid-template-columns:repeat(2,1fr)}}
+    @media (min-width:1120px){.classes{grid-template-columns:repeat(3,1fr)}}
+    .class{background:#141414; border:1px solid #1f1f1f; border-radius:16px; padding:16px; box-shadow:var(--shadow-sm); transition:transform var(--transition-fast), box-shadow var(--transition-fast)}
+    .class:hover{transform:translateY(-4px); box-shadow:var(--shadow-md)}
+    .class__meta{display:flex; flex-wrap:wrap; gap:8px; color:var(--c-gray)}
+    .tag{display:inline-grid; place-items:center; padding:6px 10px; border-radius:999px; background:#191919; border:1px solid #262626; font-size:12px}
+    .tag--red{background:rgba(230,57,70,.12); border-color:rgba(230,57,70,.3); color:#ffb3ba}
+
+    /* Testimonials (carousel) */
+    .testimonials{background:#121212}
+    .carousel{position:relative; overflow:hidden; border-radius:16px}
+    .carousel__track{display:flex; will-change:transform; transition:transform 480ms ease}
+    .card{min-width:100%; background:#141414; border:1px solid #1f1f1f; padding:18px; display:grid; gap:10px}
+    @media (min-width:900px){.card{min-width:50%}}
+    @media (min-width:1300px){.card{min-width:33.3333%}}
+    .card__top{display:flex; align-items:center; gap:12px}
+    .avatar{width:48px; height:48px; border-radius:50%; object-fit:cover}
+    .stars{color:#ffd166}
+    .carousel__controls{display:flex; gap:10px; justify-content:flex-end; margin-top:10px}
+    .control{display:inline-grid; place-items:center; width:40px; height:40px; border-radius:10px; background:#151515; border:1px solid #2a2a2a; cursor:pointer}
+    .control:hover{background:#181818}
+
+    /* CTA Banner */
+    .banner{background:linear-gradient(135deg, rgba(230,57,70,.2), transparent), #141414; border:1px solid #1f1f1f; border-radius:16px; padding:18px; display:grid; gap:10px; box-shadow:var(--shadow-sm)}
+
+    /* Contact */
+    .contact__form{display:grid; grid-template-columns:1fr; gap:12px; margin-top:12px}
+    .form__group{display:grid; gap:6px}
+    .form__label{font-weight:800}
+    .input,.textarea{background:#121212; border:1px solid #262626; color:#fff; padding:12px; border-radius:12px; font:inherit; transition:border var(--transition-fast), box-shadow var(--transition-fast)}
+    .input:focus,.textarea:focus{border-color:#333; box-shadow:0 0 0 6px rgba(230,57,70,.15)}
+    .error{min-height:16px; font-size:12px; color:#ff8b94}
+    .social{display:flex; gap:12px; margin-top:10px}
+    .social a{display:inline-grid; place-items:center; width:38px; height:38px; border-radius:10px; background:#151515; border:1px solid #2a2a2a}
+    .social a:hover{background:#181818}
+
+    /* Footer */
+    .footer{background:#0e0e0e; border-top:1px solid #1f1f1f}
+    .footer__grid{display:grid; grid-template-columns:1fr; gap:18px}
+    @media (min-width:900px){.footer__grid{grid-template-columns:2fr 1fr 1fr}}
+    .backtotop{position:fixed; right:16px; bottom:80px; opacity:0; transform:translateY(10px); pointer-events:none; transition:opacity var(--transition-med), transform var(--transition-med); z-index:60}
+    .backtotop--show{opacity:1; transform:translateY(0); pointer-events:auto}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0; transform:translateY(18px)}
+    .reveal.is-visible{opacity:1; transform:translateY(0); transition:opacity 700ms ease, transform 700ms ease}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="nav container">
+      <a class="brand" href="#home" aria-label="PulseFit home">
+        <span class="brand__logo" aria-hidden="true">PF</span>
+        <span class="heading">PulseFit</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links" role="list">
+          <li><a class="nav__link" href="#home">Home</a></li>
+          <li><a class="nav__link" href="#classes">Classes</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#testimonials">Testimonials</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary" href="#contact">Join Now</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="container hero__content">
+        <p class="eyebrow">PulseFit</p>
+        <h1 class="hero__title">Stronger Every Day.</h1>
+        <p class="hero__text">High-energy training, precise coaching, and a community that pushes you further. This is where momentum becomes mastery.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact">Book a Class</a>
+          <a class="btn btn--ghost" href="#classes">View Schedule</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Trainer -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Coach</p>
+          <h2 id="about-title" class="title">Meet Your Trainer</h2>
+          <p class="subtitle">Certified. Precise. Obsessed with your progress.</p>
+        </header>
+        <div class="about__wrap">
+          <article class="about__card reveal">
+            <h3 class="heading" style="margin:0 0 6px">Jordan Wells, CSCS</h3>
+            <p class="subtitle">Strength & Conditioning • HIIT • Mobility • Performance</p>
+            <ul class="about__list">
+              <li>CSCS — National Strength & Conditioning Association</li>
+              <li>Precision Nutrition L1 Coach</li>
+              <li>Functional Range Conditioning (FRC)</li>
+              <li>Former collegiate sprinter, 8+ years coaching</li>
+            </ul>
+            <p style="margin-top:12px">Training at PulseFit balances intensity with intention. Every rep has a reason. Every session has a target. We track, adjust, and celebrate wins—big and small.</p>
+          </article>
+          <aside class="about__portrait reveal" aria-label="Portrait of trainer Jordan">
+            <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=900&auto=format&fit=crop" alt="Coach Jordan smiling in the gym" width="900" height="1200" loading="lazy" decoding="async" />
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Class Schedule -->
+    <section id="classes" class="schedule section" aria-labelledby="classes-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Schedule</p>
+          <h2 id="classes-title" class="title">This Week's Classes</h2>
+          <p class="subtitle">Pick your day. Find your pace. Build your streak.</p>
+        </header>
+
+        <div class="filter" role="group" aria-label="Filter classes by day">
+          <button class="filter__btn" data-day="all" aria-pressed="true">All</button>
+          <button class="filter__btn" data-day="mon">Mon</button>
+          <button class="filter__btn" data-day="tue">Tue</button>
+          <button class="filter__btn" data-day="wed">Wed</button>
+          <button class="filter__btn" data-day="thu">Thu</button>
+          <button class="filter__btn" data-day="fri">Fri</button>
+          <button class="filter__btn" data-day="sat">Sat</button>
+          <button class="filter__btn" data-day="sun">Sun</button>
+        </div>
+
+        <div class="classes" id="classGrid" aria-live="polite">
+          <!-- Cards (data-day for filtering) -->
+          <article class="class reveal" data-day="mon">
+            <h3 class="heading" style="margin:0 0 6px">Power Lift</h3>
+            <div class="class__meta">
+              <span>Mon · 6:00 AM</span> <span>Coach Jordan</span>
+            </div>
+            <div class="class__meta" style="margin-top:8px">
+              <span class="tag">Intermediate</span>
+              <span class="tag tag--red">High Intensity</span>
+            </div>
+          </article>
+
+          <article class="class reveal" data-day="tue">
+            <h3 class="heading" style="margin:0 0 6px">Metcon 45</h3>
+            <div class="class__meta"><span>Tue · 7:00 AM</span> <span>Coach Sam</span></div>
+            <div class="class__meta" style="margin-top:8px">
+              <span class="tag">All Levels</span>
+              <span class="tag tag--red">High Intensity</span>
+            </div>
+          </article>
+
+          <article class="class reveal" data-day="wed">
+            <h3 class="heading" style="margin:0 0 6px">Mobility Flow</h3>
+            <div class="class__meta"><span>Wed · 6:30 PM</span> <span>Coach Riley</span></div>
+            <div class="class__meta" style="margin-top:8px">
+              <span class="tag">Beginner</span>
+              <span class="tag">Low Impact</span>
+            </div>
+          </article>
+
+          <article class="class reveal" data-day="thu">
+            <h3 class="heading" style="margin:0 0 6px">Sprint & Core</h3>
+            <div class="class__meta"><span>Thu · 6:00 AM</span> <span>Coach Jordan</span></div>
+            <div class="class__meta" style="margin-top:8px">
+              <span class="tag">Intermediate</span>
+              <span class="tag tag--red">High Intensity</span>
+            </div>
+          </article>
+
+          <article class="class reveal" data-day="fri">
+            <h3 class="heading" style="margin:0 0 6px">Total Body Strength</h3>
+            <div class="class__meta"><span>Fri · 5:30 PM</span> <span>Coach Sam</span></div>
+            <div class="class__meta" style="margin-top:8px">
+              <span class="tag">All Levels</span>
+              <span class="tag">Moderate</span>
+            </div>
+          </article>
+
+          <article class="class reveal" data-day="sat">
+            <h3 class="heading" style="margin:0 0 6px">Saturday Sweat</h3>
+            <div class="class__meta"><span>Sat · 9:00 AM</span> <span>Coach Team</span></div>
+            <div class="class__meta" style="margin-top:8px">
+              <span class="tag">All Levels</span>
+              <span class="tag tag--red">High Intensity</span>
+            </div>
+          </article>
+
+          <article class="class reveal" data-day="sun">
+            <h3 class="heading" style="margin:0 0 6px">Recovery Reset</h3>
+            <div class="class__meta"><span>Sun · 10:00 AM</span> <span>Coach Riley</span></div>
+            <div class="class__meta" style="margin-top:8px">
+              <span class="tag">Beginner</span>
+              <span class="tag">Low Impact</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials section" aria-labelledby="testimonials-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Results</p>
+          <h2 id="testimonials-title" class="title">What Athletes Say</h2>
+          <p class="subtitle">Real momentum. Real change.</p>
+        </header>
+
+        <div class="carousel reveal" aria-roledescription="carousel" aria-label="Client testimonials">
+          <div class="carousel__track" id="carouselTrack">
+            <article class="card" aria-label="Testimonial 1">
+              <div class="card__top">
+                <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=128&auto=format&fit=crop" alt="Smiling client portrait" width="48" height="48" loading="lazy" decoding="async" />
+                <div>
+                  <strong>Amelia R.</strong>
+                  <div class="stars" aria-label="Rating 5 out of 5">★★★★★</div>
+                </div>
+              </div>
+              <p class="subtitle">“Three months in and I’m hitting numbers I never thought possible. Coaching is elite.”</p>
+            </article>
+
+            <article class="card" aria-label="Testimonial 2">
+              <div class="card__top">
+                <img class="avatar" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=128&auto=format&fit=crop" alt="Client at track" width="48" height="48" loading="lazy" decoding="async" />
+                <div>
+                  <strong>Marcus K.</strong>
+                  <div class="stars" aria-label="Rating 5 out of 5">★★★★★</div>
+                </div>
+              </div>
+              <p class="subtitle">“Programming that actually fits my week. Energy is top-tier every session.”</p>
+            </article>
+
+            <article class="card" aria-label="Testimonial 3">
+              <div class="card__top">
+                <img class="avatar" src="https://images.unsplash.com/photo-1544006659-f0b21884ce1d?q=80&w=128&auto=format&fit=crop" alt="Client outdoors" width="48" height="48" loading="lazy" decoding="async" />
+                <div>
+                  <strong>Priya D.</strong>
+                  <div class="stars" aria-label="Rating 5 out of 5">★★★★★</div>
+                </div>
+              </div>
+              <p class="subtitle">“Mobility work changed everything. I feel strong and pain-free for the first time.”</p>
+            </article>
+          </div>
+
+          <div class="carousel__controls" aria-label="Carousel controls">
+            <button class="control" id="prev" aria-label="Previous testimonial">‹</button>
+            <button class="control" id="next" aria-label="Next testimonial">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="section" aria-labelledby="banner-title">
+      <div class="container">
+        <div class="banner reveal">
+          <h2 id="banner-title" class="title" style="margin:0">Your transformation starts now.</h2>
+          <p class="subtitle" style="margin:0">Consistency beats intensity — show up, and we’ll handle the rest.</p>
+          <div><a class="btn btn--primary" href="#contact">Start Your Transformation Today</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title" class="title">Let’s Work</h2>
+          <p class="subtitle">Questions? Ready to train? Send a note — we reply within 24 hours.</p>
+        </header>
+
+        <form class="contact__form reveal" id="contactForm" novalidate>
+          <div class="form__group">
+            <label class="form__label" for="name">Name</label>
+            <input class="input" id="name" name="name" type="text" placeholder="Your name" required aria-describedby="err-name" />
+            <span id="err-name" class="error" role="status" aria-live="polite"></span>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" placeholder="you@example.com" required aria-describedby="err-email" />
+            <span id="err-email" class="error" role="status" aria-live="polite"></span>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="message">Message</label>
+            <textarea class="textarea" id="message" name="message" rows="5" placeholder="Goals, timing, training history…" required aria-describedby="err-message"></textarea>
+            <span id="err-message" class="error" role="status" aria-live="polite"></span>
+          </div>
+          <button class="btn btn--primary" type="submit">Send</button>
+          <div class="social" aria-label="Social links">
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="YouTube">▶</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer section" aria-labelledby="footer-title">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <h2 id="footer-title" class="heading" style="margin:0 0 10px">PulseFit</h2>
+          <p class="subtitle">101 Training Ave · Austin, TX</p>
+          <p class="subtitle">+1 (555) 123-4567 · hello@pulsefit.co</p>
+        </div>
+        <nav aria-label="Quick links">
+          <h3 class="heading" style="margin:0 0 8px; font-size:18px">Quick Links</h3>
+          <ul role="list" style="padding:0;margin:0;display:grid;gap:6px">
+            <li><a href="#classes">Classes</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="More">
+          <h3 class="heading" style="margin:0 0 8px; font-size:18px">More</h3>
+          <ul role="list" style="padding:0;margin:0;display:grid;gap:6px">
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p style="margin-top:16px">© <span id="year"></span> PulseFit. All rights reserved.</p>
+    </div>
+    <button class="btn btn--primary backtotop" id="backToTop" aria-label="Back to top">↑</button>
+  </footer>
+
+  <script>
+    // Utilities
+    const $ = (s, c=document)=>c.querySelector(s);
+    const $$ = (s, c=document)=>Array.from(c.querySelectorAll(s));
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // On load: animate hero + year
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.body.classList.add('is-loaded');
+      $('#year').textContent = new Date().getFullYear();
+    });
+
+    // Sticky header + back to top
+    const header = $('#header');
+    const backToTop = $('#backToTop');
+    const setHeader = ()=>{
+      const scrolled = window.scrollY > 10;
+      header.classList.toggle('header--solid', scrolled);
+      backToTop.classList.toggle('backtotop--show', window.scrollY > 600);
+    };
+    setHeader();
+    window.addEventListener('scroll', setHeader, {passive:true});
+    backToTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior: prefersReduced ? 'auto' : 'smooth'}));
+
+    // Smooth anchor scroll with small offset
+    $$('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        if(!id || id==='#') return;
+        const target = document.querySelector(id);
+        if(!target) return;
+        e.preventDefault();
+        const y = target.getBoundingClientRect().top + window.pageYOffset - 70;
+        window.scrollTo({top:y, behavior: prefersReduced ? 'auto' : 'smooth'});
+      });
+    });
+
+    // Reveal on scroll
+    const revealables = $$('.reveal, .class, .card');
+    const io = new IntersectionObserver((entries, obs)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.2, rootMargin:'60px'});
+    revealables.forEach(el=>io.observe(el));
+
+    // Class filter buttons
+    const filterButtons = $$('.filter__btn');
+    const classCards = $$('.class');
+    filterButtons.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        filterButtons.forEach(b=>b.setAttribute('aria-pressed','false'));
+        btn.setAttribute('aria-pressed','true');
+        const day = btn.dataset.day;
+        classCards.forEach(card=>{
+          const show = day==='all' || card.dataset.day===day;
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+
+    // Testimonials carousel (auto + controls + swipe)
+    const track = $('#carouselTrack');
+    const prev = $('#prev');
+    const next = $('#next');
+    let index = 0, timerId = null;
+
+    function slide(dir=0){
+      const items = $$('.card', track);
+      const vw = window.innerWidth;
+      const visible = vw >= 1300 ? 3 : (vw >= 900 ? 2 : 1);
+      const maxIndex = Math.max(0, items.length - visible);
+      if(dir !== 0){
+        index = Math.min(maxIndex, Math.max(0, index + dir));
+      }
+      const width = track.clientWidth / visible;
+      track.style.transform = `translateX(-${index * width}px)`;
+    }
+    function autoPlay(){
+      clearInterval(timerId);
+      timerId = setInterval(()=>{
+        const items = $$('.card', track);
+        const vw = window.innerWidth;
+        const visible = vw >= 1300 ? 3 : (vw >= 900 ? 2 : 1);
+        const maxIndex = Math.max(0, items.length - visible);
+        index = index >= maxIndex ? 0 : index + 1;
+        slide(0);
+      }, 4200);
+    }
+    prev.addEventListener('click', ()=>{ slide(-1); autoPlay(); });
+    next.addEventListener('click', ()=>{ slide(1); autoPlay(); });
+    window.addEventListener('resize', ()=>slide(0));
+    slide(0); autoPlay();
+
+    // Swipe support (mobile)
+    let startX = null;
+    track.addEventListener('touchstart', e=>{ startX = e.touches[0].clientX; }, {passive:true});
+    track.addEventListener('touchmove', e=>{
+      if(startX==null) return;
+      const diff = e.touches[0].clientX - startX;
+      if(Math.abs(diff) > 40){
+        if(diff < 0) { slide(1); } else { slide(-1); }
+        autoPlay();
+        startX = null;
+      }
+    }, {passive:true});
+
+    // Contact form validation
+    const form = $('#contactForm');
+    const errors = {
+      name: 'Please enter your name.',
+      email: 'Please enter a valid email.',
+      message: 'Please add a short message.'
+    };
+    const setError = (id, msg='')=>{ const el = $('#err-'+id); if(el) el.textContent = msg; };
+    const validators = {
+      name: v => v.trim().length > 1,
+      email: v => /.+@.+\..+/.test(v),
+      message: v => v.trim().length > 5
+    };
+    function validateField(input){
+      const id = input.id;
+      const valid = validators[id] ? validators[id](input.value) : input.checkValidity();
+      setError(id, valid ? '' : errors[id]);
+      return valid;
+    }
+    $$('.input, .textarea', form).forEach(inp=>{
+      inp.addEventListener('input', ()=>validateField(inp));
+      inp.addEventListener('blur', ()=>validateField(inp));
+    });
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const inputs = $$('.input, .textarea', form);
+      const ok = inputs.every(validateField);
+      if(!ok) return;
+      form.reset();
+      // toast
+      const toast = document.createElement('div');
+      toast.textContent = 'Thanks — your message is in. We’ll reply soon.';
+      Object.assign(toast.style,{position:'fixed',right:'16px',bottom:'16px',background:'#151515',border:'1px solid #2a2a2a',color:'#fff',padding:'12px 14px',borderRadius:'12px',boxShadow:'var(--shadow-sm)',opacity:'0',transform:'translateY(6px)',zIndex:'70'});
+      document.body.appendChild(toast);
+      requestAnimationFrame(()=>{ toast.style.transition='opacity 300ms ease, transform 300ms ease'; toast.style.opacity='1'; toast.style.transform='translateY(0)'; });
+      setTimeout(()=>{ toast.style.opacity='0'; setTimeout(()=>toast.remove(), 320); }, 2600);
+    });
+  </script>
+</body>
+</html>

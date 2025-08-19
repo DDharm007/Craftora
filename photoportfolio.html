@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<!-- File: photoportfolio.html (CSS and JS are embedded internally as requested) -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alex Rivera — Capturing Moments, Telling Stories</title>
+  <meta name="description" content="The photography portfolio of Alex Rivera. Minimal, high-contrast imagery across portraits, travel, and editorial stories." />
+
+  <!-- Favicon (data URI) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect rx='12' width='64' height='64' fill='%230d0d0d'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%230d0d0d'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Alex Rivera — Capturing Moments, Telling Stories" />
+  <meta property="og:description" content="Dark, modern photography portfolio with stories in every frame." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" />
+  <meta property="og:url" content="https://portfolio.example.com" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Alex Rivera — Capturing Moments, Telling Stories" />
+  <meta name="twitter:description" content="Dark, modern photography portfolio with stories in every frame." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" />
+
+  <!-- Poppins font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Preload hero background -->
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2000&auto=format&fit=crop" imagesrcset="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1400&auto=format&fit=crop 1400w, https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2000&auto=format&fit=crop 2000w" imagesizes="100vw" />
+
+  <style>
+    /* =========================
+       Tokens & Base (Dark UI)
+       ========================= */
+    :root{
+      --bg:#0d0d0d;
+      --text:#ffffff;
+      --muted:#a3a3a3;
+      --line:#1a1a1a;
+      --accent:#ffffff; /* crisp white accents */
+      --radius-sm:10px;
+      --radius-md:14px;
+      --radius-lg:18px;
+      --shadow-sm:0 8px 28px rgba(0,0,0,.35);
+      --shadow-md:0 16px 48px rgba(0,0,0,.45);
+      --container:1200px;
+      --transition-fast:180ms ease;
+      --transition-med:260ms ease;
+    }
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(100%, var(--container)); margin-inline:auto; padding-inline:20px}
+    .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Focus style */
+    :focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:8px}
+
+    /* =========================
+       Header / Navbar
+       ========================= */
+    .site-header{position:sticky; top:0; z-index:50; background:rgba(13,13,13,.55); backdrop-filter:saturate(1.2) blur(8px); transition:background var(--transition-med), box-shadow var(--transition-med)}
+    .site-header--solid{background:rgba(13,13,13,.9); box-shadow:var(--shadow-sm)}
+    .nav{min-height:72px; display:flex; align-items:center; justify-content:space-between}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.3px}
+    .brand__mark{display:grid; place-items:center; width:36px; height:36px; border-radius:10px; background:#141414; border:1px solid var(--line)}
+    .nav__links{display:none; gap:18px; align-items:center; list-style:none; padding:0; margin:0}
+    @media (min-width:840px){.nav__links{display:flex}}
+    .nav__link{position:relative; padding:8px 4px; color:var(--muted); font-weight:600}
+    .nav__link:hover,.nav__link:focus-visible{color:var(--text)}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; border:1px solid #2a2a2a; background:#121212; color:var(--text); padding:12px 16px; border-radius:12px; font-weight:700; transition:transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast)}
+    .btn:hover{transform:translateY(-2px); box-shadow:var(--shadow-sm); background:#181818}
+    .btn--light{background:#ffffff; color:#0d0d0d; border-color:#ffffff}
+    .btn--light:hover{background:#f2f2f2}
+
+    /* =========================
+       Hero
+       ========================= */
+    .hero{position:relative; min-height:min(100svh, 860px); display:grid; align-items:center; isolation:isolate; overflow:hidden}
+    .hero__bg{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,.35)), center/cover no-repeat url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2000&auto=format&fit=crop"); transform:scale(1.05); opacity:.65; z-index:-1}
+    .hero__content{padding: clamp(32px, 7vw, 96px) 0}
+    .hero__eyebrow{color:var(--muted); letter-spacing:.18em; text-transform:uppercase; font-size:12px; font-weight:800}
+    .hero__title{font-size: clamp(34px, 7vw, 72px); line-height:1.05; margin:10px 0; opacity:0; transform:translateY(16px)}
+    .hero__text{color:var(--muted); max-width:72ch; margin-bottom:18px; opacity:0; transform:translateY(16px)}
+    .hero__actions{display:flex; gap:12px; flex-wrap:wrap; opacity:0; transform:translateY(16px)}
+    .is-loaded .hero__title,.is-loaded .hero__text,.is-loaded .hero__actions{opacity:1; transform:translateY(0); transition:opacity 700ms ease, transform 700ms ease}
+
+    /* =========================
+       Sections
+       ========================= */
+    .section{padding: clamp(56px, 7vw, 100px) 0}
+    .section__head{margin-bottom:18px}
+    .section__title{margin:6px 0 10px; font-size: clamp(22px, 4.8vw, 36px)}
+    .section__subtitle{color:var(--muted); max-width:72ch}
+
+    /* =========================
+       Gallery Grid
+       ========================= */
+    .gallery{background:#0f0f0f}
+    .gallery__grid{display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px}
+    @media (min-width:640px){.gallery__grid{grid-template-columns:repeat(2,1fr)}}
+    @media (min-width:1040px){.gallery__grid{grid-template-columns:repeat(3,1fr)}}
+    .gallery__item{border-radius:14px; overflow:clip; border:1px solid var(--line); background:#0e0e0e; box-shadow:0 1px 0 rgba(255,255,255,.02) inset; position:relative; transition:transform var(--transition-fast), box-shadow var(--transition-fast)}
+    .gallery__img{width:100%; height:100%; object-fit:cover; transform:scale(1.02); transition:transform var(--transition-med); aspect-ratio: 4/3}
+    .gallery__item:hover .gallery__img{transform:scale(1.08)}
+    .gallery__item:focus-within{outline:2px solid #fff}
+
+    /* =========================
+       Lightbox
+       ========================= */
+    .lightbox{position:fixed; inset:0; display:grid; place-items:center; background:rgba(0,0,0,.75); opacity:0; transform:scale(1.02); pointer-events:none; transition:opacity var(--transition-med), transform var(--transition-med); z-index:70}
+    .lightbox--open{opacity:1; transform:scale(1); pointer-events:auto}
+    .lightbox__inner{position:relative; width:min(92vw, 1200px); max-height:88svh; display:grid; gap:10px}
+    .lightbox__img{width:100%; max-height:80svh; object-fit:contain; border-radius:12px; box-shadow:var(--shadow-md); background:#111}
+    .lightbox__caption{color:#d4d4d4; text-align:center}
+    .lightbox__btn{position:absolute; top:8px; width:44px; height:44px; display:grid; place-items:center; border-radius:12px; border:1px solid #2a2a2a; background:#121212; color:#fff; cursor:pointer; transition:transform var(--transition-fast), background var(--transition-fast)}
+    .lightbox__btn:hover{transform:translateY(-2px); background:#181818}
+    .lightbox__close{right:8px}
+    .lightbox__prev{left:8px; top:50%; transform:translateY(-50%)}
+    .lightbox__next{right:8px; top:50%; transform:translateY(-50%)}
+
+    /* =========================
+       About
+       ========================= */
+    .about__wrap{display:grid; grid-template-columns:1fr; gap:18px; margin-top:12px}
+    @media (min-width:400px){.about__wrap{grid-template-columns:1.1fr .9fr}}
+    .about__portrait{border-radius:16px; overflow:clip; border:1px solid var(--line); box-shadow:var(--shadow-sm); background:#0f0f0f}
+
+    /* =========================
+       Contact
+       ========================= */
+    .contact__form{display:grid; grid-template-columns:1fr; gap:12px; margin-top:12px}
+    .form__group{display:grid; gap:6px}
+    .form__label{font-weight:700}
+    .form__input,.form__textarea{background:#0f0f0f; border:1px solid #1f1f1f; color:#fff; padding:12px; border-radius:12px; font:inherit; transition:border var(--transition-fast), box-shadow var(--transition-fast)}
+    .form__input:focus,.form__textarea:focus{border-color:#2e2e2e; box-shadow:0 0 0 6px rgba(255,255,255,.06)}
+    .form__error{min-height:16px; font-size:12px; color:#ff6b6b}
+    .contact__social{display:flex; gap:12px; margin-top:10px}
+    .social__link{display:inline-grid; place-items:center; width:38px; height:38px; border-radius:10px; background:#121212; border:1px solid #252525}
+    .social__link:hover{background:#181818}
+
+    /* =========================
+       Footer
+       ========================= */
+    .site-footer{background:#0c0c0c; border-top:1px solid var(--line)}
+    .footer__grid{display:grid; grid-template-columns:1fr; gap:18px}
+    @media (min-width:900px){.footer__grid{grid-template-columns:2fr 1fr 1fr}}
+    .footer__title{font-weight:800; margin-bottom:10px}
+    .backtotop{position:fixed; right:16px; bottom:80px; opacity:0; transform:translateY(10px); pointer-events:none; transition:opacity var(--transition-med), transform var(--transition-med); z-index:60}
+    .backtotop--show{opacity:1; transform:translateY(0); pointer-events:auto}
+
+    /* =========================
+       Reveal on scroll
+       ========================= */
+    .reveal{opacity:0; transform:translateY(18px)}
+    .reveal.is-visible{opacity:1; transform:translateY(0); transition:opacity 700ms ease, transform 700ms ease}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="header">
+    <div class="nav container">
+      <a class="brand" href="#home" aria-label="Home">
+        <span class="brand__mark" aria-hidden="true">AR</span>
+        <span>Alex Rivera</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links" role="list">
+          <li><a class="nav__link" href="#home">Home</a></li>
+          <li><a class="nav__link" href="#portfolio">Portfolio</a></li>
+          <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--light" href="#portfolio">View Portfolio</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__content">
+        <p class="hero__eyebrow">Photography Portfolio</p>
+        <h1 class="hero__title">Capturing Moments, Telling Stories</h1>
+        <p class="hero__text">Minimal frames with maximum feeling — portraits, travel, and editorial narratives crafted in light and shadow.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="#portfolio">View Portfolio</a>
+          <a class="btn" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="portfolio" class="gallery section" aria-labelledby="portfolio-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <h2 class="section__title" id="portfolio-title">Selected Works</h2>
+          <p class="section__subtitle">A living collection of places, faces, and fleeting light.</p>
+        </header>
+        <div class="gallery__grid">
+          <!-- 12+ images, all lazy-loaded -->
+          <figure class="gallery__item reveal">
+            <a href="#" class="gallery__link" data-index="0">
+              <img class="gallery__img" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=800&auto=format&fit=crop" alt="Misty mountain range at dawn" width="800" height="600" loading="lazy" decoding="async" data-caption="Misty mountain range at dawn" />
+            </a>
+          </figure>
+          <figure class="gallery__item reveal">
+            <a href="#" class="gallery__link" data-index="1">
+              <img class="gallery__img" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=800&auto=format&fit=crop" alt="Desert road vanishing into the horizon" width="800" height="600" loading="lazy" decoding="async" data-caption="Desert road into the horizon" />
+            </a>
+          </figure>
+          <figure class="gallery__item reveal">
+            <a href="#" class="gallery__link" data-index="2">
+              <img class="gallery__img" src="https://images.unsplash.com/photo-1501527459-66e928f39a3b?q=80&w=800&auto=format&fit=crop" alt="Portrait in soft window light" width="800" height="600" loading="lazy" decoding="async" data-caption="Portrait in soft window light" />
+            </a>
+          </figure>
+          <figure class="gallery__item reveal">
+            <a href="#" class="gallery__link" data-index="3">
+              <img class="gallery__img" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=800&auto=format&fit=crop" alt="Ocean wave crashing with spray" width="800" height="600" loading="lazy" decoding="async" data-caption="Edge of the Pacific" />
+            </a>
+          </figure>
+          <figure class="gallery__item reveal">
+            <a href="#" class="gallery__link" data-index="4">
+              <img class="gallery__img" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop" alt="Night city street with neon reflections" width="800" height="600" loading="lazy" decoding="async" data-caption="Neon rain in the city" />
+            </a>
+          </figure>
+          <figure class="gallery__item reveal">
+            <a href="#" class="gallery__link" data-index="5">
+              <img class="gallery__img" src="https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?q=80&w=800&auto=format&fit=crop" alt="Hands holding wildflowers" width="800" height="600" loading="lazy" decoding="async" data-caption="Wildflowers in hand" />
+            </a>
+          </figure>
+          <figure class="gallery__item reveal">
+            <a href="#" class="gallery__link" data-index="6">
+              <img class="gallery__img" src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?q=80&w=800&auto=format&fit=crop" alt="Snowy forest with tall pines" width="800" height="600" loading="lazy" decoding="async" data-caption="Silence of winter pines" />
+            </a>
+          </figure>
+          <figure class="gallery__item reveal">
+            <a href="#" class="gallery__link" data-index="7">
+              <img class="gallery__img" src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=800&auto=format&fit=crop" alt="Street portrait with dramatic shadows" width="800" height="600" loading="lazy" decoding="async" data-caption="Shadows and stories" />
+            </a>
+          </figure>
+          <figure class="gallery__item reveal">
+            <a href="#" class="gallery__link" data-index="8">
+              <img class="gallery__img" src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?q=80&w=800&auto=format&fit=crop" alt="Boat on calm lake at sunrise" width="800" height="600" loading="lazy" decoding="async" data-caption="Still water, warm light" />
+            </a>
+          </figure>
+          <figure class="gallery__item reveal">
+            <a href="#" class="gallery__link" data-index="9">
+              <img class="gallery__img" src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=800&auto=format&fit=crop" alt="Architectural pattern of modern facade" width="800" height="600" loading="lazy" decoding="async" data-caption="Lines, rhythm, structure" />
+            </a>
+          </figure>
+          <figure class="gallery__item reveal">
+            <a href="#" class="gallery__link" data-index="10">
+              <img class="gallery__img" src="https://images.unsplash.com/photo-1499084732479-de2c02d45fc4?q=80&w=800&auto=format&fit=crop" alt="Concert scene with crowd hands" width="800" height="600" loading="lazy" decoding="async" data-caption="Loud lights, louder hearts" />
+            </a>
+          </figure>
+          <figure class="gallery__item reveal">
+            <a href="#" class="gallery__link" data-index="11">
+              <img class="gallery__img" src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=800&auto=format&fit=crop" alt="Close-up portrait with freckles" width="800" height="600" loading="lazy" decoding="async" data-caption="Freckles and focus" />
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <h2 class="section__title" id="about-title">About Alex</h2>
+          <p class="section__subtitle">Based between Lisbon and New York. Drawn to honest light and quiet detail.</p>
+        </header>
+        <div class="about__wrap">
+          <div class="reveal">
+            <p>I create portraits and stories that feel unguarded — small moments held still. My work navigates the space between documentary and editorial, with a minimalist approach to color and composition.</p>
+            <p>When not shooting, you’ll find me sketching sequences, chasing late sun, or editing on trains. Available for editorial, commercial, and selective personal commissions.</p>
+          </div>
+          <aside class="about__portrait reveal" aria-label="Portrait of the photographer">
+            <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=800&auto=format&fit=crop" alt="Portrait of Alex Rivera in studio" width="800" height="1000" loading="lazy" decoding="async" />
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <h2 class="section__title" id="contact-title">Contact</h2>
+          <p class="section__subtitle">For bookings, collaborations, or a quick hello.</p>
+        </header>
+        <form class="contact__form reveal" id="contact-form" novalidate>
+          <div class="form__group">
+            <label class="form__label" for="name">Name</label>
+            <input class="form__input" id="name" name="name" type="text" placeholder="Your name" required aria-describedby="err-name" />
+            <span id="err-name" class="form__error" role="status" aria-live="polite"></span>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="email">Email</label>
+            <input class="form__input" id="email" name="email" type="email" placeholder="you@example.com" required aria-describedby="err-email" />
+            <span id="err-email" class="form__error" role="status" aria-live="polite"></span>
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="message">Message</label>
+            <textarea class="form__textarea" id="message" name="message" rows="5" placeholder="Project details, dates, mood…" required aria-describedby="err-message"></textarea>
+            <span id="err-message" class="form__error" role="status" aria-live="polite"></span>
+          </div>
+          <button class="btn btn--light" type="submit">Send Message</button>
+          <div class="contact__social" aria-label="Social links">
+            <a class="social__link" href="#" aria-label="Instagram">📷</a>
+            <a class="social__link" href="#" aria-label="Twitter/X">✕</a>
+            <a class="social__link" href="#" aria-label="Behance">Bē</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer section" aria-labelledby="footer-title">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <h2 id="footer-title" class="footer__title">Alex Rivera</h2>
+          <p class="section__subtitle">Photography portfolio. Made with light, shadow, and patience.</p>
+        </div>
+        <nav aria-label="Quick links">
+          <h3 class="footer__title">Quick Links</h3>
+          <ul role="list" style="padding:0;margin:0;display:grid;gap:6px">
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h3 class="footer__title">Follow</h3>
+          <a class="social__link" href="#" aria-label="Instagram">@alexrivera</a>
+        </div>
+      </div>
+      <p style="margin-top:16px">© <span id="year"></span> Alex Rivera. All rights reserved.</p>
+    </div>
+    <button class="btn btn--light backtotop" id="backtotop" aria-label="Back to top">↑</button>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+    <div class="lightbox__inner">
+      <button class="lightbox__btn lightbox__close" id="lb-close" aria-label="Close (Esc)">✕</button>
+      <button class="lightbox__btn lightbox__prev" id="lb-prev" aria-label="Previous image">‹</button>
+      <button class="lightbox__btn lightbox__next" id="lb-next" aria-label="Next image">›</button>
+      <img class="lightbox__img" id="lb-img" alt="" />
+      <div class="lightbox__caption" id="lb-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    // Utilities
+    const $ = (s, c=document)=>c.querySelector(s);
+    const $$ = (s, c=document)=>Array.from(c.querySelectorAll(s));
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // On load: reveal hero and set year
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.body.classList.add('is-loaded');
+      $('#year').textContent = new Date().getFullYear();
+    });
+
+    // Sticky header state + back-to-top
+    const header = $('#header');
+    const backToTop = $('#backtotop');
+    const setHeader = ()=>{
+      const scrolled = window.scrollY > 10;
+      header.classList.toggle('site-header--solid', scrolled);
+      backToTop.classList.toggle('backtotop--show', window.scrollY > 600);
+    };
+    setHeader();
+    window.addEventListener('scroll', setHeader, {passive:true});
+    backToTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior: prefersReduced ? 'auto' : 'smooth'}));
+
+    // Smooth anchor offset (for sticky header)
+    $$('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        if(!id || id==='#') return;
+        const target = document.querySelector(id);
+        if(!target) return;
+        e.preventDefault();
+        const y = target.getBoundingClientRect().top + window.pageYOffset - 68;
+        window.scrollTo({top:y, behavior: prefersReduced ? 'auto' : 'smooth'});
+      });
+    });
+
+    // Reveal on scroll (sections and gallery items)
+    const revealables = $$('.reveal, .gallery__item');
+    const io = new IntersectionObserver((entries, obs)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.2, rootMargin:'60px'});
+    revealables.forEach(el=>io.observe(el));
+
+    // =============== Lightbox ===============
+    const lightbox = $('#lightbox');
+    const lbImg = $('#lb-img');
+    const lbCaption = $('#lb-caption');
+    const btnPrev = $('#lb-prev');
+    const btnNext = $('#lb-next');
+    const btnClose = $('#lb-close');
+    let currentIndex = 0;
+    let lastFocus = null;
+
+    const galleryLinks = $$('.gallery__link');
+    const images = galleryLinks.map(link => $('img', link));
+
+    function openLightbox(index){
+      currentIndex = index;
+      lastFocus = document.activeElement;
+      updateLightbox();
+      lightbox.classList.add('lightbox--open');
+      lightbox.setAttribute('aria-hidden','false');
+      btnClose.focus();
+    }
+
+    function closeLightbox(){
+      lightbox.classList.remove('lightbox--open');
+      lightbox.setAttribute('aria-hidden','true');
+      if(lastFocus){ lastFocus.focus(); }
+    }
+
+    function updateLightbox(){
+      const img = images[currentIndex];
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || '';
+      lbCaption.textContent = img.dataset.caption || '';
+    }
+
+    function prev(){ currentIndex = (currentIndex - 1 + images.length) % images.length; updateLightbox(); }
+    function next(){ currentIndex = (currentIndex + 1) % images.length; updateLightbox(); }
+
+    // Click handlers
+    galleryLinks.forEach(link=>{
+      link.addEventListener('click', e=>{
+        e.preventDefault();
+        const idx = Number(link.dataset.index);
+        openLightbox(idx);
+      });
+    });
+    btnPrev.addEventListener('click', prev);
+    btnNext.addEventListener('click', next);
+    btnClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLightbox(); });
+
+    // Keyboard support and focus trap
+    document.addEventListener('keydown', (e)=>{
+      if(lightbox.classList.contains('lightbox--open')){
+        if(e.key === 'Escape') closeLightbox();
+        if(e.key === 'ArrowLeft') prev();
+        if(e.key === 'ArrowRight') next();
+        if(e.key === 'Tab'){
+          // trap focus within the three controls
+          const focusables = [btnPrev, btnNext, btnClose].filter(Boolean);
+          const i = focusables.indexOf(document.activeElement);
+          if(e.shiftKey){
+            if(i <= 0){ focusables[focusables.length-1].focus(); e.preventDefault(); }
+          } else {
+            if(i === focusables.length-1){ focusables[0].focus(); e.preventDefault(); }
+          }
+        }
+      }
+    });
+
+    // =============== Contact form validation (basic) ===============
+    const form = $('#contact-form');
+    const err = (id, msg='')=>{ const el = document.getElementById('err-'+id); if(el) el.textContent = msg; };
+    const validators = {
+      name: v => v.trim().length > 1,
+      email: v => /.+@.+\..+/.test(v),
+      message: v => v.trim().length > 5
+    };
+    function validateField(input){
+      const id = input.id;
+      const valid = validators[id] ? validators[id](input.value) : input.checkValidity();
+      err(id, valid ? '' : (id==='message' ? 'Please share a bit more detail.' : 'Please enter a valid '+id+'.'));
+      return valid;
+    }
+    $$('.form__input, .form__textarea', form).forEach(inp=>{
+      inp.addEventListener('input', ()=>validateField(inp));
+      inp.addEventListener('blur', ()=>validateField(inp));
+    });
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const inputs = $$('.form__input, .form__textarea', form);
+      const ok = inputs.every(validateField);
+      if(!ok) return;
+      form.reset();
+      // mini toast
+      const toast = document.createElement('div');
+      toast.textContent = 'Thanks — I will get back to you soon.';
+      toast.style.position='fixed'; toast.style.bottom='20px'; toast.style.right='20px';
+      toast.style.background='#121212'; toast.style.border='1px solid #2a2a2a';
+      toast.style.color='#fff'; toast.style.padding='12px 14px'; toast.style.borderRadius='12px';
+      toast.style.boxShadow='var(--shadow-sm)'; toast.style.opacity='0';
+      document.body.appendChild(toast);
+      requestAnimationFrame(()=>{ toast.style.transition='opacity 300ms ease, transform 300ms ease'; toast.style.transform='translateY(0)'; toast.style.opacity='1'; });
+      setTimeout(()=>{ toast.style.opacity='0'; setTimeout(()=>toast.remove(), 320); }, 2600);
+    });
+  </script>
+</body>
+</html>

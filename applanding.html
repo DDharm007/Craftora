@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FluxTime — Power Your Day. Own Your Time.</title>
+  <meta name="description" content="FluxTime is a next‑gen productivity app that syncs your world in real time. Neon‑clean UI, AI suggestions, offline mode, and bank‑grade security. Download on iOS and Android." />
+  <meta name="theme-color" content="#0d0d0d" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@800;900&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300ffcc'/%3E%3Cstop offset='1' stop-color='%23ff0055'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect rx='14' width='64' height='64' fill='%231a1a1a'/%3E%3Cpath d='M12 38c12-3 27-10 40-18-6 8-15 16-28 22-7 3-11 3-12-4z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FluxTime — Power Your Day. Own Your Time." />
+  <meta property="og:description" content="A next‑gen productivity app that syncs your world in real time. Designed for speed. Built for focus." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=1600&auto=format&fit=crop" />
+  <meta property="og:url" content="https://fluxtime.app" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=1600&auto=format&fit=crop" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FluxTime",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "iOS, Android",
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "2000000" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root{
+  --black:#0d0d0d;
+  --charcoal:#1a1a1a;
+  --cyan:#00ffcc;
+  --magenta:#ff0055;
+  --white:#ffffff;
+  --muted:#b0b6bf;
+
+  --glass: rgba(255,255,255,.06);
+  --blur: saturate(1.2) blur(10px);
+
+  --radius:16px;
+  --container:1200px;
+
+  --h: "Poppins", system-ui, -apple-system, "Segoe UI", Helvetica, Arial;
+  --b: "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, Arial;
+
+  --shadow-neon: 0 0 16px rgba(0,255,204,.45), 0 0 36px rgba(255,0,85,.25);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--b);
+  color:var(--white);
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(0,255,204,.08), transparent 40%), radial-gradient(900px 500px at 20% 110%, rgba(255,0,85,.08), transparent 46%), var(--black);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+.container{width:min(100%, var(--container)); margin-inline:auto; padding-inline:22px}
+.section{padding-block: clamp(56px, 8vw, 110px)}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:800;font-size:12px;margin:0 0 8px}
+.title{font-family:var(--h); font-weight:900; font-size: clamp(28px, 5.6vw, 44px); margin:0}
+
+a{color:inherit; text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:12px}
+
+/* Navbar */
+.nav{
+  position:sticky; top:0; z-index:50;
+  background:color-mix(in srgb, var(--black) 40%, transparent);
+  backdrop-filter:var(--blur);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav__inner{display:grid; grid-template-columns:auto 1fr auto auto; gap:12px; align-items:center; min-height:70px}
+.brand{display:flex; align-items:center; gap:10px}
+.brand__glow{display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg, var(--cyan), var(--magenta)); box-shadow:var(--shadow-neon)}
+.brand__text{font-family:var(--h); font-weight:900; letter-spacing:.3px}
+.nav__links{display:none; gap:16px; justify-content:center}
+.nav__links a{opacity:.85}
+.nav__links a:hover{opacity:1; text-shadow:0 0 10px rgba(0,255,204,.45)}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 16px; border-radius:14px; cursor:pointer; border:1px solid rgba(255,255,255,.14); background:linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); backdrop-filter:var(--blur); color:var(--white); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
+.btn:hover{transform:translateY(-2px); box-shadow:var(--shadow-neon); border-color:rgba(0,255,204,.35)}
+.btn--neon{background:linear-gradient(135deg, var(--cyan), var(--magenta)); border:0}
+.btn--glass{border-color:rgba(255,255,255,.18)}
+.nav__menu{display:inline-grid; place-items:center; width:44px; height:44px; border-radius:12px; background:var(--glass); border:1px solid rgba(255,255,255,.12)}
+@media(min-width:1000px){ .nav__links{display:flex} .nav__menu{display:none} }
+
+/* Background layers */
+.bg-waves{
+  position:fixed; inset:-30% -10%; z-index:-2; opacity:.6;
+  background:
+    radial-gradient(800px 400px at 10% 20%, rgba(0,255,204,.16), transparent 50%),
+    radial-gradient(900px 500px at 90% 80%, rgba(255,0,85,.16), transparent 50%),
+    linear-gradient(135deg, #0e0e0e, #111 40%, #0e0e0e);
+  animation:float 14s ease-in-out infinite alternate;
+}
+@keyframes float{from{transform:translateY(0)} to{transform:translateY(-14px)}}
+.bg-particles{position:fixed; inset:0; z-index:-1;}
+
+/* Hero */
+.hero__grid{display:grid; gap:26px; align-items:center}
+@media(min-width:980px){ .hero__grid{grid-template-columns:1.1fr .9fr} }
+.hero__title{font-family:var(--h); font-weight:900; font-size: clamp(36px, 7vw, 72px); line-height:1.05; margin:0 0 10px}
+.hero__sub{color:var(--muted); max-width:70ch; margin:0 0 16px}
+.hero__ctas{display:flex; gap:12px; flex-wrap:wrap}
+.store{display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.06)}
+.store small{display:block; font-size:11px; opacity:.8}
+.store--apple{color:#fff}
+.store--google{color:#fff}
+.store:hover{box-shadow:var(--shadow-neon); transform:translateY(-2px)}
+.trust-mini{display:flex; gap:14px; flex-wrap:wrap; color:#9aa1ac; margin-top:10px}
+.hero__device{display:grid; place-items:center}
+.phone{position:relative; width:min(92%, 420px); aspect-ratio: 9/19; border-radius:44px; overflow:hidden; border:2px solid rgba(255,255,255,.15); background:#000; transform-style:preserve-3d; transition: transform .2s ease}
+.phone img{width:100%; height:100%; object-fit:cover; filter:contrast(1.04) saturate(1.02)}
+.phone__glass{position:absolute; inset:0; background:linear-gradient(180deg, rgba(255,255,255,.12), transparent 30%, rgba(255,255,255,.06)); pointer-events:none}
+
+/* Press */
+.press{padding-block:26px; border-block:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.02)}
+.press__row{display:grid; grid-auto-flow:column; grid-auto-columns:max-content; gap:26px; overflow:auto; scrollbar-width:none}
+.press__row::-webkit-scrollbar{display:none}
+.press__item{color:#cdd3db; opacity:.8}
+.press__item::before{content:"• "; color:var(--cyan); opacity:.6}
+
+/* Features */
+.features__grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:16px}
+@media(min-width:900px){ .features__grid{grid-template-columns:repeat(4,1fr)} }
+.card{background:linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:18px; backdrop-filter:var(--blur); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
+.card:hover{transform:translateY(-4px); box-shadow:var(--shadow-neon); border-color:rgba(0,255,204,.28)}
+.feature .icon{font-size:24px; margin-bottom:6px}
+
+/* Tour */
+.tour__frame{display:grid; gap:10px}
+.tour__shot{position:relative; overflow:hidden; border-radius:18px; border:1px solid rgba(255,255,255,.1); background:#0f0f0f}
+.tour__shot img{width:100%; height:100%; object-fit:cover; display:block; filter:contrast(1.05)}
+.tour__caption{position:absolute; right:16px; bottom:16px; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.18); padding:8px 12px; border-radius:12px}
+
+/* Video */
+.video{position:relative; isolation:isolate}
+.video__bg{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.55) saturate(1.1)}
+.video__overlay{position:relative; display:grid; place-items:center; min-height:420px}
+.modal{position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; padding:20px; z-index:80}
+.modal[aria-hidden="false"]{display:flex}
+.modal__content{width:min(100%, 980px); aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden; box-shadow:var(--shadow-neon)}
+.modal__content iframe{width:100%; height:100%; border:0}
+.modal__close{position:absolute; top:16px; right:16px; width:44px; height:44px; border-radius:12px; background:var(--glass); border:1px solid rgba(255,255,255,.12)}
+
+/* Testimonials */
+.carousel{position:relative; overflow:hidden}
+.carousel__track{display:flex; gap:12px; transition:transform 500ms ease}
+.tcard{min-width:100%; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:18px; display:grid; grid-template-columns:auto 1fr; gap:12px}
+@media(min-width:900px){ .tcard{min-width:50%} }
+@media(min-width:1200px){ .tcard{min-width:33.3333%} }
+.avatar{width:48px; height:48px; border-radius:50%; object-fit:cover}
+.tcopy .stars{color:#f4e060}
+.carousel__dots{display:flex; gap:8px; justify-content:center; margin-top:10px}
+.carousel__dots button{width:8px; height:8px; border-radius:999px; background:#394149; border:0}
+.carousel__dots button[aria-current="true"]{background:#fff}
+
+/* Pricing */
+.pricing__grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:16px}
+@media(min-width:900px){ .pricing__grid{grid-template-columns:repeat(3,1fr)} }
+.tier h3{margin:0 0 6px}
+.tier .money{font-family:var(--h); font-weight:900; font-size:28px; margin:6px 0}
+.tier ul{padding-left:18px; color:#c8ced7}
+.tier--pro{outline:2px solid transparent; background:linear-gradient(180deg, rgba(0,255,204,.08), rgba(255,0,85,.05)), linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.02))}
+.tier:hover{box-shadow:var(--shadow-neon)}
+.badge{display:inline-block; margin-bottom:6px; padding:6px 10px; border-radius:999px; background:linear-gradient(135deg, var(--cyan), var(--magenta)); color:#111; font-weight:800}
+
+/* CTA */
+.cta{background:radial-gradient(900px 320px at 20% 100%, rgba(0,255,204,.15), transparent 40%), radial-gradient(900px 320px at 80% 0%, rgba(255,0,85,.18), transparent 40%), #0b0b0b}
+.cta__wrap{display:grid; gap:14px}
+.countdown{margin-top:10px; color:#cfd6df; font-weight:600}
+
+/* Footer */
+.footer{border-top:1px solid rgba(255,255,255,.08); background:#0e0e0e}
+.footer__grid{display:grid; gap:18px; grid-template-columns:1fr; align-items:start}
+@media(min-width:900px){ .footer__grid{grid-template-columns:2fr 1fr 1fr 1fr} }
+.footer__links, .footer__stores{display:grid; gap:8px}
+.footer__stores .store{display:inline-flex; width:max-content}
+.footer__legal{display:grid; gap:6px; justify-items:start}
+.social{display:flex; gap:10px; margin-top:8px}
+.social__link{display:inline-grid; place-items:center; width:36px; height:36px; border-radius:10px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12)}
+.social__link:hover{box-shadow:var(--shadow-neon)}
+
+/* Reveal on scroll */
+.reveal{opacity:0; transform:translateY(16px)}
+.reveal.is-visible{opacity:1; transform:translateY(0); transition:opacity .7s ease, transform .7s ease}
+
+/* Blog placeholder anchor section */
+#blog{scroll-margin-top:80px}
+
+/* Responsive tweaks */
+@media(min-width:1100px){
+  .hero__title{font-size: clamp(48px, 6.6vw, 78px)}
+}
+  </style>
+</head>
+<body data-theme="dark">
+  <!-- Sticky Glass Navbar -->
+  <header class="nav" id="nav" role="banner" aria-label="Primary">
+    <div class="nav__inner container">
+      <a href="#home" class="brand" aria-label="FluxTime home">
+        <span class="brand__glow" aria-hidden="true">⚡</span>
+        <span class="brand__text">FluxTime</span>
+      </a>
+      <nav class="nav__links" aria-label="Site">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#screens">Screens</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#download" class="btn btn--neon" aria-label="Download FluxTime">Download Now</a>
+      <button class="nav__menu" id="menu" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <!-- Background layers -->
+  <div class="bg-waves" aria-hidden="true"></div>
+  <canvas id="particles" class="bg-particles" aria-hidden="true"></canvas>
+
+  <!-- Hero -->
+  <main id="home" class="hero section">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow reveal">Next‑Gen Productivity</p>
+        <h1 class="hero__title reveal">Power Your Day. <br />Own Your Time.</h1>
+        <p class="hero__sub reveal">A next‑gen productivity app that syncs your world in real‑time. Plan, track, and flow—without friction.</p>
+        <div class="hero__ctas reveal" id="download">
+          <a href="#" class="store store--apple" aria-label="Download on the App Store">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.365 1.43c0 1.14-.49 2.17-1.2 2.97-.77.86-2.06 1.52-3.14 1.43-.14-1.09.5-2.28 1.2-3.05C13.995 1.72 15.315 1 16.365 1.43zM20.86 17.4c-.6 1.38-.9 1.99-1.69 3.22-1.1 1.68-2.65 3.78-4.6 3.8-1.07.02-1.79-.33-2.85-.33-1.07 0-1.83.34-2.86.35-1.96.02-3.48-1.82-4.59-3.49C2.08 18.6.5 14.26 2.32 11.07c.91-1.61 2.54-2.64 4.31-2.67 1.09-.02 2.13.37 2.86.37.72 0 1.96-.45 3.3-.39 1.12.05 2.15.47 2.97 1.2-2.62 1.5-2.21 5.43.79 6.62.68.28 1.5.39 2.31.2 .1.5.06 1.02-.01 1.99z"/></svg>
+            <span><small>Download on the</small> App Store</span>
+          </a>
+          <a href="#" class="store store--google" aria-label="Get it on Google Play">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#00ffcc" d="M1 3.27v17.46c0 .59.47 1.07 1.06 1.07.21 0 .42-.06.6-.17L14.2 13.6 3.06 2.37C2.88 2.25 2.67 2.2 2.46 2.2 1.47 2.2 1 2.68 1 3.27z"/><path fill="#ff0055" d="M21.93 10.65L18 8.34l-3.81 3.82L18 15.97l3.93-2.31a1.09 1.09 0 000-1.9z"/><path fill="#fff" opacity=".75" d="M3.72 21.63l9.92-5.7L10.18 12 3.72 21.63zM3.72 2.37L10.18 12l3.46-3.93L3.72 2.37z"/></svg>
+            <span><small>Get it on</small> Google Play</span>
+          </a>
+        </div>
+        <div class="trust-mini reveal" role="list" aria-label="Trust badges">
+          <span role="listitem">GDPR Compliant</span>
+          <span role="listitem">4.9★ Rated</span>
+          <span role="listitem">Trusted by 2M+ users</span>
+        </div>
+      </div>
+      <div class="hero__device reveal" aria-label="App phone preview">
+        <div class="phone" id="phone">
+          <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?q=80&w=900&auto=format&fit=crop" alt="FluxTime mobile dashboard with neon UI" loading="lazy" width="450" height="900"/>
+          <div class="phone__glass"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Brand Credibility -->
+  <section class="press section" aria-label="Featured logos">
+    <div class="container press__row">
+      <span class="press__item">Forbes</span>
+      <span class="press__item">TechCrunch</span>
+      <span class="press__item">WIRED</span>
+      <span class="press__item">The Verge</span>
+      <span class="press__item">Fast Company</span>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="features section">
+    <div class="container">
+      <header class="section__head">
+        <p class="eyebrow reveal">Why FluxTime</p>
+        <h2 class="title reveal">Built for speed. Crafted for focus.</h2>
+      </header>
+      <div class="features__grid">
+        <article class="card feature reveal">
+          <div class="icon">⚡</div>
+          <h3>Lightning Fast Sync</h3>
+          <p>Never wait for your data again. Changes appear across devices instantly.</p>
+        </article>
+        <article class="card feature reveal">
+          <div class="icon">🤖</div>
+          <h3>AI That Knows You</h3>
+          <p>Predictive suggestions tailored to your workflow, not someone else’s.</p>
+        </article>
+        <article class="card feature reveal">
+          <div class="icon">🛫</div>
+          <h3>Offline Mode</h3>
+          <p>Keep going without Wi‑Fi. Everything syncs the moment you’re back.</p>
+        </article>
+        <article class="card feature reveal">
+          <div class="icon">🔐</div>
+          <h3>Bank‑Grade Security</h3>
+          <p>End‑to‑end encryption and biometric locks keep your world private.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Tour -->
+  <section id="screens" class="tour section" aria-label="Product tour">
+    <div class="container">
+      <header class="section__head">
+        <p class="eyebrow reveal">Immersive Tour</p>
+        <h2 class="title reveal">See FluxTime in action</h2>
+      </header>
+    </div>
+    <div class="tour__frame">
+      <figure class="tour__shot reveal">
+        <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1600&auto=format&fit=crop" alt="Focus timeline with color‑coded tasks" loading="lazy" />
+        <figcaption class="tour__caption">Focus Timeline — command your day with color‑coded clarity.</figcaption>
+      </figure>
+      <figure class="tour__shot reveal">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop" alt="AI insights and suggestions" loading="lazy" />
+        <figcaption class="tour__caption">AI Insights — smart nudges that save time and mental load.</figcaption>
+      </figure>
+      <figure class="tour__shot reveal">
+        <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1600&auto=format&fit=crop" alt="Secure settings and privacy dashboard" loading="lazy" />
+        <figcaption class="tour__caption">Security Hub — granular privacy you control, always.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Video Hype Reel -->
+  <section class="video section" aria-label="Hype video">
+    <video class="video__bg" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=1600&auto=format&fit=crop">
+      <source src="https://cdn.coverr.co/videos/coverr-night-drive-1563/1080p.mp4" type="video/mp4" />
+    </video>
+    <div class="video__overlay">
+      <button class="btn btn--glass reveal" id="playPromo" aria-label="Play promo video">▶ Watch the 40s reel</button>
+    </div>
+    <div class="modal" id="promoModal" role="dialog" aria-hidden="true" aria-label="Promo video">
+      <button class="modal__close" id="closePromo" aria-label="Close video">✕</button>
+      <div class="modal__content">
+        <iframe id="promoFrame" title="FluxTime Promo" src="" allow="autoplay; encrypted-media" allowfullscreen referrerpolicy="no-referrer"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="testimonials section">
+    <div class="container">
+      <header class="section__head">
+        <p class="eyebrow reveal">Loved by people who get things done</p>
+        <h2 class="title reveal">Human stories. Real results.</h2>
+      </header>
+      <div class="carousel reveal" aria-roledescription="carousel" aria-label="User testimonials">
+        <div class="carousel__track" id="tTrack">
+          <article class="tcard">
+            <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=128&auto=format&fit=crop" alt="Amelia — project lead" />
+            <div class="tcopy">
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+              <p>“FluxTime turned our sprint chaos into momentum. I end days with energy.”</p>
+              <small>Amelia — Product Lead</small>
+            </div>
+          </article>
+          <article class="tcard">
+            <img class="avatar" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=128&auto=format&fit=crop" alt="Jordan — indie developer" />
+            <div class="tcopy">
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+              <p>“The AI suggestions feel uncanny. It’s like the app sees what I’m about to do.”</p>
+              <small>Jordan — Indie Dev</small>
+            </div>
+          </article>
+          <article class="tcard">
+            <img class="avatar" src="https://images.unsplash.com/photo-1544006659-f0b21884ce1d?q=80&w=128&auto=format&fit=crop" alt="Priya — founder" />
+            <div class="tcopy">
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+              <p>“Offline mode is a superpower on flights. Everything syncs perfectly after.”</p>
+              <small>Priya — Founder</small>
+            </div>
+          </article>
+          <article class="tcard">
+            <img class="avatar" src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?q=80&w=128&auto=format&fit=crop" alt="Leo — consultant" />
+            <div class="tcopy">
+              <div class="stars" aria-label="5 stars">★★★★★</div>
+              <p>“Security I can actually trust. Biometric lock + E2E encryption.”</p>
+              <small>Leo — Consultant</small>
+            </div>
+          </article>
+        </div>
+        <div class="carousel__dots" id="tDots" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="pricing section">
+    <div class="container">
+      <header class="section__head">
+        <p class="eyebrow reveal">Simple pricing</p>
+        <h2 class="title reveal">Pick your pace</h2>
+      </header>
+      <div class="pricing__grid">
+        <article class="tier card reveal">
+          <h3>Free</h3>
+          <p class="money">$0</p>
+          <ul>
+            <li>Basic tasks & calendar</li>
+            <li>Single device</li>
+            <li>Community support</li>
+          </ul>
+          <button class="btn btn--glass">Get Started</button>
+        </article>
+        <article class="tier card tier--pro reveal" aria-label="Most popular">
+          <div class="badge">Most Popular</div>
+          <h3>Pro</h3>
+          <p class="money">$6<span>/mo</span></p>
+          <ul>
+            <li>All devices + offline mode</li>
+            <li>AI suggestions</li>
+            <li>Advanced calendar & projects</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="btn btn--neon">Upgrade</button>
+        </article>
+        <article class="tier card reveal">
+          <h3>Enterprise</h3>
+          <p class="money">Custom</p>
+          <ul>
+            <li>SAML SSO, SCIM, MDM</li>
+            <li>Admin console & audit logs</li>
+            <li>Dedicated success manager</li>
+          </ul>
+          <button class="btn btn--glass">Talk to Sales</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="cta section" aria-label="Final call to action">
+    <div class="container cta__wrap">
+      <div class="cta__copy">
+        <h2 class="title">Start Your Journey Today</h2>
+        <p>Claim your 30‑day Pro trial. No credit card. Full power.</p>
+        <div class="hero__ctas">
+          <a href="#" class="store store--apple" aria-label="Download on the App Store">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.365 1.43c0 1.14-.49 2.17-1.2 2.97-.77.86-2.06 1.52-3.14 1.43-.14-1.09.5-2.28 1.2-3.05C13.995 1.72 15.315 1 16.365 1.43zM20.86 17.4c-.6 1.38-.9 1.99-1.69 3.22-1.1 1.68-2.65 3.78-4.6 3.8-1.07.02-1.79-.33-2.85-.33-1.07 0-1.83.34-2.86.35-1.96.02-3.48-1.82-4.59-3.49C2.08 18.6.5 14.26 2.32 11.07c.91-1.61 2.54-2.64 4.31-2.67 1.09-.02 2.13.37 2.86.37.72 0 1.96-.45 3.3-.39 1.12.05 2.15.47 2.97 1.2-2.62 1.5-2.21 5.43.79 6.62.68.28 1.5.39 2.31.2 .1.5.06 1.02-.01 1.99z"/></svg>
+            <span><small>Download on the</small> App Store</span>
+          </a>
+          <a href="#" class="store store--google" aria-label="Get it on Google Play">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#00ffcc" d="M1 3.27v17.46c0 .59.47 1.07 1.06 1.07.21 0 .42-.06.6-.17L14.2 13.6 3.06 2.37C2.88 2.25 2.67 2.2 2.46 2.2 1.47 2.2 1 2.68 1 3.27z"/><path fill="#ff0055" d="M21.93 10.65L18 8.34l-3.81 3.82L18 15.97l3.93-2.31a1.09 1.09 0 000-1.9z"/><path fill="#fff" opacity=".75" d="M3.72 21.63l9.92-5.7L10.18 12 3.72 21.63zM3.72 2.37L10.18 12l3.46-3.93L3.72 2.37z"/></svg>
+            <span><small>Get it on</small> Google Play</span>
+          </a>
+        </div>
+        <div class="countdown" aria-live="polite">Offer ends in <span id="countdown">24:00:00</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact" role="contentinfo" aria-label="Footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <span class="brand__glow" aria-hidden="true">⚡</span>
+        <span class="brand__text">FluxTime</span>
+        <p>Design like Apple. Pace like Nike. Vision like Tesla.</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram" class="social__link">IG</a>
+          <a href="#" aria-label="Twitter" class="social__link">X</a>
+          <a href="#" aria-label="YouTube" class="social__link">YT</a>
+        </div>
+      </div>
+      <nav class="footer__links" aria-label="Quick links">
+        <a href="#features">Features</a>
+        <a href="#screens">Screens</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#blog">Blog</a>
+      </nav>
+      <div class="footer__stores">
+        <a href="#" class="store store--apple" aria-label="App Store"> App Store</a>
+        <a href="#" class="store store--google" aria-label="Google Play">▶ Google Play</a>
+      </div>
+      <div class="footer__legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <small>© <span id="year"></span> FluxTime Labs</small>
+      </div>
+    </div>
+  </footer>
+  <script>
+    /* ===== utilities ===== */
+const $ = (s, c=document)=>c.querySelector(s);
+const $$ = (s, c=document)=>Array.from(c.querySelectorAll(s));
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== navbar ===== */
+const nav = $('#nav');
+const menuBtn = $('#menu');
+const links = $('.nav__links');
+menuBtn?.addEventListener('click', ()=>{
+  links.classList.toggle('open');
+  if(links.classList.contains('open')){
+    links.style.display = 'grid';
+    links.style.gridTemplateColumns = '1fr';
+    links.style.gap = '10px';
+  } else {
+    links.style.display = '';
+  }
+});
+const setNav = ()=> nav.style.background = window.scrollY > 6
+  ? 'color-mix(in srgb, #0d0d0d 70%, transparent)'
+  : 'color-mix(in srgb, #0d0d0d 40%, transparent)';
+setNav(); window.addEventListener('scroll', setNav, {passive:true});
+
+/* smooth scroll for internal anchors */
+$$('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    const id = a.getAttribute('href');
+    if(!id || id==='#') return;
+    const target = document.querySelector(id);
+    if(!target) return;
+    e.preventDefault();
+    const y = target.getBoundingClientRect().top + window.pageYOffset - 70;
+    window.scrollTo({ top:y, behavior: prefersReduced ? 'auto' : 'smooth' });
+  });
+});
+
+/* ===== particles (lightweight) ===== */
+const canvas = $('#particles');
+const ctx = canvas.getContext('2d');
+let w,h,particles=[];
+function resize(){ w = canvas.width = innerWidth; h = canvas.height = innerHeight; }
+function rand(min,max){ return Math.random()*(max-min)+min; }
+function makeParticles(){
+  particles = new Array(30).fill(0).map(()=>({
+    x: rand(0,w), y: rand(0,h), vx: rand(-.3,.3), vy: rand(-.15,.15), r: rand(0.5,2.2), a: rand(.2,.7)
+  }));
+}
+function draw(){
+  ctx.clearRect(0,0,w,h);
+  particles.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>w) p.vx*=-1;
+    if(p.y<0||p.y>h) p.vy*=-1;
+    const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*6);
+    g.addColorStop(0, `rgba(0,255,204,${p.a})`);
+    g.addColorStop(1, 'rgba(255,0,85,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+  });
+  if(!prefersReduced) requestAnimationFrame(draw);
+}
+resize(); makeParticles(); draw();
+addEventListener('resize', ()=>{ resize(); makeParticles(); }, {passive:true});
+
+/* ===== reveal on scroll ===== */
+const obs = new IntersectionObserver((entries, o)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('is-visible'); o.unobserve(e.target); }
+  });
+}, {threshold:0.18, rootMargin:'80px'});
+$$('.reveal').forEach(el=>obs.observe(el));
+
+/* ===== phone tilt ===== */
+const phone = $('#phone');
+if(phone && !prefersReduced){
+  phone.addEventListener('mousemove', (e)=>{
+    const r = phone.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    phone.style.transform = `rotateY(${x*12}deg) rotateX(${-y*12}deg) translateZ(0)`;
+  });
+  phone.addEventListener('mouseleave', ()=> phone.style.transform = 'rotateY(0) rotateX(0)');
+}
+
+/* ===== testimonials carousel ===== */
+const tTrack = $('#tTrack');
+const tDots = $('#tDots');
+let tIndex = 0, tTimer;
+function tBuild(){
+  const count = $$('.tcard', tTrack).length;
+  tDots.innerHTML = '';
+  for(let i=0;i<count;i++){
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', `Go to slide ${i+1}`);
+    b.addEventListener('click', ()=>{ tIndex=i; tGo(); tAuto(); });
+    tDots.appendChild(b);
+  }
+}
+function tGo(){
+  const cards = $$('.tcard', tTrack);
+  const vw = innerWidth;
+  const visible = vw >= 1200 ? 3 : (vw >= 900 ? 2 : 1);
+  const maxIndex = Math.max(0, cards.length - visible);
+  if(tIndex>maxIndex) tIndex = 0;
+  const width = tTrack.clientWidth / visible;
+  tTrack.style.transform = `translateX(-${tIndex * width}px)`;
+  $$('#tDots button').forEach((d,i)=> d.setAttribute('aria-current', i===tIndex));
+}
+function tAuto(){
+  clearInterval(tTimer);
+  if(!prefersReduced) tTimer = setInterval(()=>{ tIndex++; tGo(); }, 3800);
+}
+tBuild(); tGo(); tAuto();
+addEventListener('resize', ()=>{ tGo(); }, {passive:true});
+
+/* ===== promo video modal ===== */
+const playPromo = $('#playPromo');
+const promoModal = $('#promoModal');
+const promoFrame = $('#promoFrame');
+const closePromo = $('#closePromo');
+playPromo?.addEventListener('click', ()=>{
+  promoModal.setAttribute('aria-hidden','false');
+  promoFrame.src = 'https://www.youtube.com/embed/5qap5aO4i9A?autoplay=1&rel=0&modestbranding=1';
+});
+closePromo?.addEventListener('click', ()=>{
+  promoModal.setAttribute('aria-hidden','true');
+  promoFrame.src = '';
+});
+promoModal?.addEventListener('click', (e)=>{ if(e.target===promoModal){ closePromo.click(); }});
+
+/* ===== countdown (24h persistent) ===== */
+const KEY='ft_deadline';
+const now = Date.now();
+let deadline = localStorage.getItem(KEY);
+if(!deadline || Number(deadline) < now) {
+  deadline = String(now + 24*60*60*1000);
+  localStorage.setItem(KEY, deadline);
+}
+const cd = $('#countdown');
+function tick(){
+  const d = Number(localStorage.getItem(KEY) || deadline);
+  const diff = Math.max(0, d - Date.now());
+  const h = Math.floor(diff/3.6e6).toString().padStart(2,'0');
+  const m = Math.floor(diff%3.6e6/6e4).toString().padStart(2,'0');
+  const s = Math.floor(diff%6e4/1e3).toString().padStart(2,'0');
+  if(cd) cd.textContent = `${h}:${m}:${s}`;
+  if(diff===0) clearInterval(timer);
+}
+const timer = setInterval(tick, 1000); tick();
+
+/* ===== footer year ===== */
+$('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<!-- File: saaslanding.html (CSS and JS are embedded internally as requested) -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlowSync — Sync your workflow. Supercharge your team.</title>
+  <meta name="description" content="FlowSync unifies tasks, docs, and automations so modern teams can move faster with less busywork. Start your free trial today." />
+
+  <!-- Favicon (data URI) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a1a2f'/%3E%3Cpath d='M16 20h12v6H22v6h12v6H16zM36 20h12v6H42v18h-6z' fill='%232563ff'/%3E%3C/svg%3E" />
+
+  <!-- Preload hero illustration -->
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1551281044-8f29f2c70b0e?q=80&w=1600&auto=format&fit=crop" imagesrcset="https://images.unsplash.com/photo-1551281044-8f29f2c70b0e?q=80&w=1200&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1551281044-8f29f2c70b0e?q=80&w=1600&auto=format&fit=crop 1600w" imagesizes="(min-width: 900px) 50vw, 100vw" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="FlowSync — Sync your workflow. Supercharge your team." />
+  <meta property="og:description" content="Unify tasks, docs, and automations to ship faster with FlowSync. Try it free." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1551281044-8f29f2c70b0e?q=80&w=1200&auto=format&fit=crop" />
+  <meta property="og:url" content="https://flowsync.example.com" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FlowSync — Sync your workflow. Supercharge your team." />
+  <meta name="twitter:description" content="Unify tasks, docs, and automations to ship faster with FlowSync. Try it free." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1551281044-8f29f2c70b0e?q=80&w=1200&auto=format&fit=crop" />
+
+  <!-- JSON-LD Product -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "FlowSync",
+    "description": "Workflow orchestration for modern teams: tasks, docs, and automations in one place.",
+    "image": "https://images.unsplash.com/photo-1551281044-8f29f2c70b0e?q=80&w=1200&auto=format&fit=crop",
+    "brand": { "@type": "Brand", "name": "FlowSync" },
+    "offers": {
+      "@type": "AggregateOffer",
+      "lowPrice": "12.00",
+      "highPrice": "49.00",
+      "priceCurrency": "USD",
+      "offerCount": "3"
+    }
+  }
+  </script>
+  <!-- JSON-LD FAQ -->
+  <script type="application/ld+json" id="faq-json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Can I try FlowSync for free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Start a 14-day free trial—no credit card required."}},
+      {"@type":"Question","name":"Do you offer annual billing discounts?","acceptedAnswer":{"@type":"Answer","text":"Save up to 20% when billed annually on paid plans."}},
+      {"@type":"Question","name":"Is my data secure?","acceptedAnswer":{"@type":"Answer","text":"We use SOC 2–aligned controls, encryption at rest and in transit, and SSO options on Pro and Enterprise."}},
+      {"@type":"Question","name":"Do you support SSO?","acceptedAnswer":{"@type":"Answer","text":"SAML/SCIM SSO is available on Enterprise; OAuth-based SSO on Pro."}},
+      {"@type":"Question","name":"Can I cancel anytime?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cancel anytime from billing with no hidden fees."}},
+      {"@type":"Question","name":"Do you offer team onboarding?","acceptedAnswer":{"@type":"Answer","text":"Enterprise plans include guided onboarding and admin training."}}
+    ]
+  }
+  </script>
+
+  <style>
+    /* ============================
+       Design tokens (FlowSync)
+       ============================ */
+    :root{
+      --color-navy:#0a1a2f;           /* deep navy */
+      --color-white:#ffffff;          /* pure white */
+      --color-blue:#2563ff;           /* electric blue accent */
+      --color-gray-bg:#f5f7fb;       /* soft gray background */
+      --color-ink:#0f172a;            /* text */
+      --color-ink-600:#334155;        /* secondary text */
+      --radius-sm:10px;
+      --radius-md:14px;
+      --radius-lg:18px;
+      --shadow-sm:0 6px 18px rgba(10,26,47,.10);
+      --shadow-md:0 12px 28px rgba(10,26,47,.15);
+      --shadow-lg:0 18px 44px rgba(10,26,47,.22);
+      --container:1200px;
+      --transition-fast:180ms ease;
+      --transition-med:240ms ease;
+    }
+
+    /* Motion preferences */
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+    }
+
+    /* Base */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--color-ink);
+      background:var(--color-white);
+      line-height:1.55;
+    }
+    img{max-width:100%; display:block}
+    a{text-decoration:none; color:inherit}
+    .container{width:min(100%, var(--container)); margin-inline:auto; padding-inline:20px}
+    .sr-only{position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+    /* Focus */
+    :focus-visible{outline:3px solid var(--color-blue); outline-offset:3px; border-radius:6px}
+
+    /* Buttons */
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; font-weight:800; letter-spacing:.2px; border:0; cursor:pointer; border-radius:var(--radius-md); padding:12px 16px; transition:transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), color var(--transition-fast)}
+    .btn--primary{background:linear-gradient(135deg,var(--color-blue),#1d4eff); color:#fff; box-shadow:var(--shadow-sm)}
+    .btn--primary:hover{transform:translateY(-2px); box-shadow:var(--shadow-md)}
+    .btn--ghost{background:transparent; color:var(--color-ink); border:1.5px solid #e2e8f0}
+    .btn--ghost:hover{transform:translateY(-2px); box-shadow:var(--shadow-sm)}
+    .btn--block{width:100%}
+
+    /* Header / Navbar */
+    .header{position:sticky; top:0; z-index:50; background:color-mix(in srgb, var(--color-white) 70%, transparent); backdrop-filter:saturate(1.1) blur(8px); transition:background var(--transition-med), box-shadow var(--transition-med)}
+    .nav{display:flex; align-items:center; justify-content:space-between; min-height:72px}
+    .header--solid .nav{min-height:62px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:900}
+    .brand__logo{display:grid; place-items:center; width:36px; height:36px; border-radius:10px; background:var(--color-navy); color:#fff; font-weight:900; font-size:14px}
+    .nav__links{display:none; gap:16px; align-items:center; list-style:none; padding:0; margin:0}
+    @media (min-width:900px){.nav__links{display:flex}}
+    .nav__link{position:relative; padding:8px 4px; font-weight:700; color:var(--color-ink-600)}
+    .nav__link::after{content:""; position:absolute; left:0; bottom:2px; width:0%; height:2px; background:var(--color-blue); transition:width var(--transition-fast)}
+    .nav__link:hover::after{width:100%}
+    .header--solid{background:var(--color-white); box-shadow:var(--shadow-sm)}
+
+    /* Hero */
+    .hero{background:var(--color-gray-bg)}
+    .hero__wrap{display:grid; gap:18px; grid-template-columns:1fr; align-items:center; padding: clamp(32px, 8vw, 96px) 0}
+    @media (min-width:980px){.hero__wrap{grid-template-columns:1.1fr .9fr}}
+    .hero__eyebrow{color:var(--color-blue); font-weight:900; letter-spacing:.12em; text-transform:uppercase; font-size:12px}
+    .hero__title{font-size: clamp(32px, 6.5vw, 56px); margin:10px 0; line-height:1.05; opacity:0; transform:translateY(14px)}
+    .hero__text{color:var(--color-ink-600); max-width:72ch; margin-bottom:18px; opacity:0; transform:translateY(14px)}
+    .hero__actions{display:flex; gap:12px; flex-wrap:wrap; opacity:0; transform:translateY(14px)}
+    .is-loaded .hero__title, .is-loaded .hero__text, .is-loaded .hero__actions{opacity:1; transform:translateY(0); transition:opacity 600ms ease, transform 600ms ease}
+    .hero__media{position:relative; border-radius:var(--radius-lg); overflow:clip; box-shadow:var(--shadow-md); background:#fff}
+    .hero__img{width:1200; height:800; width:100%; height:auto; display:block}
+
+    /* Trusted By */
+    .trusted{padding: clamp(24px, 6vw, 48px) 0; background:#fff}
+    .trusted__row{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; align-items:center; opacity:.85}
+    @media (min-width:700px){.trusted__row{grid-template-columns:repeat(6,1fr)}}
+    .logo{filter:grayscale(1) contrast(1.2); opacity:.85; transition:opacity var(--transition-fast)}
+    .logo:hover{opacity:1}
+
+    /* Section base */
+    .section{padding: clamp(56px, 7vw, 96px) 0}
+    .section__head{margin-bottom:18px}
+    .section__eyebrow{color:var(--color-blue); font-weight:900; letter-spacing:.08em; text-transform:uppercase; font-size:12px}
+    .section__title{margin:6px 0 10px; font-size: clamp(22px, 4.8vw, 36px)}
+    .section__subtitle{color:var(--color-ink-600); max-width:72ch}
+
+    /* Features */
+    .features{background:var(--color-gray-bg)}
+    .features__grid{display:grid; grid-template-columns:1fr; gap:14px; margin-top:12px}
+    @media (min-width:760px){.features__grid{grid-template-columns:repeat(3,1fr)}}
+    .feature{background:#fff; border-radius:var(--radius-lg); padding:18px; box-shadow:var(--shadow-sm); transition:transform var(--transition-fast), box-shadow var(--transition-fast)}
+    .feature:hover{transform:translateY(-4px); box-shadow:var(--shadow-md)}
+    .feature__icon{width:28px; height:28px; border-radius:8px; display:grid; place-items:center; background:color-mix(in srgb, var(--color-blue) 15%, transparent); color:var(--color-blue)}
+    .feature__title{font-weight:900; margin:8px 0 4px}
+    .feature__text{color:var(--color-ink-600)}
+
+    /* Pricing */
+    .pricing{background:#fff}
+    .pricing__grid{display:grid; grid-template-columns:1fr; gap:16px; margin-top:12px}
+    @media (min-width:960px){.pricing__grid{grid-template-columns:repeat(3,1fr)}}
+    .price-card{background:#fff; border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); overflow:clip; display:grid; grid-template-rows:auto 1fr auto; transition:transform var(--transition-fast), box-shadow var(--transition-fast)}
+    .price-card:hover{transform:translateY(-5px); box-shadow:var(--shadow-md)}
+    .price-card__head{padding:16px; background:var(--color-gray-bg); display:flex; align-items:center; justify-content:space-between}
+    .price-card__title{font-weight:900}
+    .price-card__badge{color:var(--color-blue); font-weight:900}
+    .price-card__body{padding:16px}
+    .price-card__amount{font-weight:900; font-size:20px}
+    .price-card__list{margin:12px 0 0 18px; color:var(--color-ink-600)}
+    .price-card__foot{padding:16px}
+    .price-card--popular{outline:2px solid var(--color-blue)}
+    .price-card--popular .price-card__head{background:color-mix(in srgb, var(--color-blue) 10%, var(--color-gray-bg))}
+
+    /* FAQ */
+    .faq__list{display:grid; gap:10px; margin-top:12px}
+    .faq__item{background:#fff; border-radius:var(--radius-lg); box-shadow:var(--shadow-sm); overflow:clip}
+    .faq__button{all:unset; display:flex; justify-content:space-between; align-items:center; width:100%; cursor:pointer; padding:14px 16px; font-weight:900}
+    .faq__icon{transition:transform var(--transition-fast)}
+    .faq__button[aria-expanded="true"] .faq__icon{transform:rotate(180deg)}
+    .faq__panel{display:grid; grid-template-rows:0fr; transition:grid-template-rows var(--transition-med)}
+    .faq__panel[aria-hidden="false"]{grid-template-rows:1fr}
+    .faq__panel-inner{overflow:hidden; padding:0 16px 14px; color:var(--color-ink-600)}
+
+    /* Footer */
+    .footer{background:var(--color-navy); color:#fff}
+    .footer__grid{display:grid; grid-template-columns:1fr; gap:18px}
+    @media (min-width:900px){.footer__grid{grid-template-columns:2fr 1fr 1fr 1fr}}
+    .footer__title{font-weight:900; margin-bottom:10px}
+    .social{display:flex; gap:10px}
+    .social a{display:inline-grid; place-items:center; width:36px; height:36px; border-radius:10px; background:rgba(255,255,255,.08)}
+    .backtotop{position:fixed; right:16px; bottom:80px; opacity:0; transform:translateY(10px); pointer-events:none; transition:opacity var(--transition-med), transform var(--transition-med); z-index:60}
+    .backtotop--show{opacity:1; transform:translateY(0); pointer-events:auto}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0; transform:translateY(16px)}
+    .reveal.is-visible{opacity:1; transform:translateY(0); transition:opacity 600ms ease, transform 600ms ease}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="nav container">
+      <a class="brand" href="#home" aria-label="FlowSync home">
+        <span class="brand__logo" aria-hidden="true">FS</span>
+        <span>FlowSync</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links" role="list">
+          <li><a class="nav__link" href="#home">Home</a></li>
+          <li><a class="nav__link" href="#features">Features</a></li>
+          <li><a class="nav__link" href="#pricing">Pricing</a></li>
+          <li><a class="nav__link" href="#faq">FAQ</a></li>
+          <li><a class="nav__link" href="#">Sign In</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary" href="#pricing">Get Started</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="hero" aria-label="Hero">
+      <div class="container hero__wrap">
+        <div>
+          <div class="hero__eyebrow">FlowSync</div>
+          <h1 class="hero__title">Sync your workflow. Supercharge your team.</h1>
+          <p class="hero__text">Replace messy handoffs with one place for tasks, docs, and automations—so your team can plan, build, and ship faster.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#pricing">Start Free Trial</a>
+            <a class="btn btn--ghost" href="#faq">Book a Demo</a>
+          </div>
+        </div>
+        <aside class="hero__media" aria-label="Product screenshot">
+          <img class="hero__img" src="https://images.unsplash.com/photo-1551281044-8f29f2c70b0e?q=80&w=1600&auto=format&fit=crop" alt="FlowSync dashboard with tasks, timelines, and team activity" width="1600" height="1066" decoding="async" />
+        </aside>
+      </div>
+    </section>
+
+    <!-- Trusted By -->
+    <section class="trusted" aria-labelledby="trusted-title">
+      <div class="container">
+        <h2 id="trusted-title" class="sr-only">Trusted by leading teams</h2>
+        <div class="trusted__row reveal">
+          <img class="logo" src="https://dummyimage.com/240x60/ffffff/0a1a2f&text=Acme" alt="Acme Corp logo" width="240" height="60" loading="lazy" decoding="async" />
+          <img class="logo" src="https://dummyimage.com/240x60/ffffff/0a1a2f&text=Nova" alt="Nova Systems logo" width="240" height="60" loading="lazy" decoding="async" />
+          <img class="logo" src="https://dummyimage.com/240x60/ffffff/0a1a2f&text=Aurora" alt="Aurora Labs logo" width="240" height="60" loading="lazy" decoding="async" />
+          <img class="logo" src="https://dummyimage.com/240x60/ffffff/0a1a2f&text=Vertex" alt="Vertex Cloud logo" width="240" height="60" loading="lazy" decoding="async" />
+          <img class="logo" src="https://dummyimage.com/240x60/ffffff/0a1a2f&text=Summit" alt="Summit AI logo" width="240" height="60" loading="lazy" decoding="async" />
+          <img class="logo" src="https://dummyimage.com/240x60/ffffff/0a1a2f&text=Polar" alt="Polar Analytics logo" width="240" height="60" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features section" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <div class="section__eyebrow">Features</div>
+          <h2 class="section__title" id="features-title">Everything your team needs</h2>
+          <p class="section__subtitle">From planning to launch, FlowSync keeps everyone aligned.</p>
+        </header>
+        <div class="features__grid">
+          <article class="feature reveal" aria-label="Tasks & sprints">
+            <div class="feature__icon" aria-hidden="true">✅</div>
+            <h3 class="feature__title">Tasks & Sprints</h3>
+            <p class="feature__text">Flexible boards and timelines built for shipping on time.</p>
+          </article>
+          <article class="feature reveal" aria-label="Docs & notes">
+            <div class="feature__icon" aria-hidden="true">📝</div>
+            <h3 class="feature__title">Docs, Inline</h3>
+            <p class="feature__text">Link specs to work, not folders. Keep context where it lives.</p>
+          </article>
+          <article class="feature reveal" aria-label="Automations">
+            <div class="feature__icon" aria-hidden="true">⚡</div>
+            <h3 class="feature__title">No-Code Automations</h3>
+            <p class="feature__text">Trigger updates, handoffs, and alerts to remove busywork.</p>
+          </article>
+          <article class="feature reveal" aria-label="Insights">
+            <div class="feature__icon" aria-hidden="true">📊</div>
+            <h3 class="feature__title">Real-Time Insights</h3>
+            <p class="feature__text">Measure velocity and see risks before they become blockers.</p>
+          </article>
+          <article class="feature reveal" aria-label="Integrations">
+            <div class="feature__icon" aria-hidden="true">🧩</div>
+            <h3 class="feature__title">100+ Integrations</h3>
+            <p class="feature__text">Git, Slack, Figma, Calendar, and more—connected in minutes.</p>
+          </article>
+          <article class="feature reveal" aria-label="Security">
+            <div class="feature__icon" aria-hidden="true">🔒</div>
+            <h3 class="feature__title">Enterprise-Grade Security</h3>
+            <p class="feature__text">Encryption, audit logs, and SSO keep data safe and compliant.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing section" aria-labelledby="pricing-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <div class="section__eyebrow">Pricing</div>
+          <h2 class="section__title" id="pricing-title">Simple plans that scale</h2>
+          <p class="section__subtitle">Choose the plan that matches your team. Change anytime.</p>
+        </header>
+        <div class="pricing__grid">
+          <article class="price-card reveal" aria-label="Starter Plan">
+            <div class="price-card__head">
+              <h3 class="price-card__title">Starter</h3>
+              <span class="price-card__amount">$12/mo</span>
+            </div>
+            <div class="price-card__body">
+              <ul class="price-card__list">
+                <li>Unlimited tasks & docs</li>
+                <li>Basic automations</li>
+                <li>Up to 5 integrations</li>
+              </ul>
+            </div>
+            <div class="price-card__foot">
+              <a class="btn btn--primary btn--block" href="#">Start free</a>
+            </div>
+          </article>
+
+          <article class="price-card price-card--popular reveal" aria-label="Pro Plan Most Popular">
+            <div class="price-card__head">
+              <h3 class="price-card__title">Pro</h3>
+              <span class="price-card__badge">Most Popular</span>
+            </div>
+            <div class="price-card__body">
+              <div class="price-card__amount">$29/mo</div>
+              <ul class="price-card__list">
+                <li>Advanced automations</li>
+                <li>Unlimited integrations</li>
+                <li>Custom fields & views</li>
+                <li>Email support</li>
+              </ul>
+            </div>
+            <div class="price-card__foot">
+              <a class="btn btn--primary btn--block" href="#">Upgrade to Pro</a>
+            </div>
+          </article>
+
+          <article class="price-card reveal" aria-label="Enterprise Plan">
+            <div class="price-card__head">
+              <h3 class="price-card__title">Enterprise</h3>
+              <span class="price-card__amount">Custom</span>
+            </div>
+            <div class="price-card__body">
+              <ul class="price-card__list">
+                <li>SAML/SCIM SSO</li>
+                <li>Audit logs & DLP</li>
+                <li>Dedicated support</li>
+                <li>Onboarding & training</li>
+              </ul>
+            </div>
+            <div class="price-card__foot">
+              <a class="btn btn--primary btn--block" href="#">Contact sales</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <div class="section__eyebrow">FAQ</div>
+          <h2 class="section__title" id="faq-title">Answers to common questions</h2>
+          <p class="section__subtitle">Can’t find what you need? Our team is here to help.</p>
+        </header>
+
+        <div class="faq__list" role="list">
+          <article class="faq__item reveal">
+            <button class="faq__button" aria-expanded="false" aria-controls="q1"><span>Can I try FlowSync for free?</span><span class="faq__icon">⌄</span></button>
+            <div id="q1" class="faq__panel" role="region" aria-hidden="true" aria-labelledby="q1-l"><div id="q1-l" class="faq__panel-inner">Yes—14 days on us, no credit card required.</div></div>
+          </article>
+          <article class="faq__item reveal">
+            <button class="faq__button" aria-expanded="false" aria-controls="q2"><span>How does pricing work?</span><span class="faq__icon">⌄</span></button>
+            <div id="q2" class="faq__panel" role="region" aria-hidden="true" aria-labelledby="q2-l"><div id="q2-l" class="faq__panel-inner">Choose monthly or save with annual billing. Change or cancel anytime.</div></div>
+          </article>
+          <article class="faq__item reveal">
+            <button class="faq__button" aria-expanded="false" aria-controls="q3"><span>Do you have SSO?</span><span class="faq__icon">⌄</span></button>
+            <div id="q3" class="faq__panel" role="region" aria-hidden="true" aria-labelledby="q3-l"><div id="q3-l" class="faq__panel-inner">Yes—OAuth on Pro, SAML & SCIM on Enterprise.</div></div>
+          </article>
+          <article class="faq__item reveal">
+            <button class="faq__button" aria-expanded="false" aria-controls="q4"><span>What about data security?</span><span class="faq__icon">⌄</span></button>
+            <div id="q4" class="faq__panel" role="region" aria-hidden="true" aria-labelledby="q4-l"><div id="q4-l" class="faq__panel-inner">Encryption at rest and in transit, role-based access, and audit logs.</div></div>
+          </article>
+          <article class="faq__item reveal">
+            <button class="faq__button" aria-expanded="false" aria-controls="q5"><span>Do you offer discounts?</span><span class="faq__icon">⌄</span></button>
+            <div id="q5" class="faq__panel" role="region" aria-hidden="true" aria-labelledby="q5-l"><div id="q5-l" class="faq__panel-inner">Yes—annual billing and non-profit discounts are available.</div></div>
+          </article>
+          <article class="faq__item reveal">
+            <button class="faq__button" aria-expanded="false" aria-controls="q6"><span>How do I migrate from another tool?</span><span class="faq__icon">⌄</span></button>
+            <div id="q6" class="faq__panel" role="region" aria-hidden="true" aria-labelledby="q6-l"><div id="q6-l" class="faq__panel-inner">Use our importers or contact us for guided onboarding.</div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer section" aria-labelledby="footer-title">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <h2 id="footer-title" class="footer__title">FlowSync</h2>
+          <p>Run projects, docs, and automations in one place. Move with clarity and speed.</p>
+          <div class="social" aria-label="Social links">
+            <a href="#" aria-label="Twitter">✕</a>
+            <a href="#" aria-label="GitHub">⌂</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+        <nav aria-label="Company">
+          <h3 class="footer__title">Company</h3>
+          <ul role="list" style="padding:0; margin:0; display:grid; gap:6px">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Product">
+          <h3 class="footer__title">Product</h3>
+          <ul role="list" style="padding:0; margin:0; display:grid; gap:6px">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Resources">
+          <h3 class="footer__title">Resources</h3>
+          <ul role="list" style="padding:0; margin:0; display:grid; gap:6px">
+            <li><a href="#">Docs</a></li>
+            <li><a href="#">API</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p style="margin-top:16px">© <span id="year"></span> FlowSync. All rights reserved.</p>
+    </div>
+    <button class="btn btn--primary backtotop" id="backtotop" aria-label="Back to top">↑</button>
+  </footer>
+
+  <script>
+    // Minimal, accessible JS (placed at end to avoid blocking)
+    const $ = (s, c=document)=>c.querySelector(s);
+    const $$ = (s, c=document)=>Array.from(c.querySelectorAll(s));
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // On load: hero animations + year
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.body.classList.add('is-loaded');
+      $('#year').textContent = new Date().getFullYear();
+    });
+
+    // Sticky header solid state + back-to-top
+    const header = $('#header');
+    const backToTop = $('#backtotop');
+    const setHeader = ()=>{
+      const scrolled = window.scrollY > 10;
+      header.classList.toggle('header--solid', scrolled);
+      backToTop.classList.toggle('backtotop--show', window.scrollY > 600);
+    };
+    setHeader();
+    window.addEventListener('scroll', setHeader, {passive:true});
+    backToTop.addEventListener('click', ()=>window.scrollTo({top:0, behavior: prefersReduced ? 'auto' : 'smooth'}));
+
+    // Reveal on scroll (features, pricing, logos, faq items)
+    const revealables = $$('.reveal, .feature, .price-card');
+    const io = new IntersectionObserver((entries, obs)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('is-visible');
+          obs.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.2, rootMargin:'40px'});
+    revealables.forEach(el=>io.observe(el));
+
+    // FAQ accordion (accessible)
+    $$('.faq__button').forEach(btn=>{
+      const panel = document.getElementById(btn.getAttribute('aria-controls'));
+      btn.addEventListener('click', ()=>{
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        panel.setAttribute('aria-hidden', String(expanded));
+      });
+    });
+
+    // Smooth anchor scroll with small offset for sticky header
+    $$('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        if(!id || id==='#') return;
+        const target = document.querySelector(id);
+        if(!target) return;
+        e.preventDefault();
+        const y = target.getBoundingClientRect().top + window.pageYOffset - 64;
+        window.scrollTo({top:y, behavior: prefersReduced ? 'auto' : 'smooth'});
+      });
+    });
+  </script>
+</body>
+</html>

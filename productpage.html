@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<!-- File: productpage.html (CSS & JS are embedded internally as requested) -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aurix Pro Runner — Premium Performance Running Shoes</title>
+  <meta name="description" content="Aurix Pro Runner blends luxury materials with pro-grade performance. Responsive cushioning, breathable knit, and superior grip. Free shipping + 30‑day returns." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='12' width='64' height='64' fill='%231f2937'/%3E%3Cpath d='M10 44c14-4 30-12 44-22-7 9-15 16-26 21-9 4-16 5-18 1z' fill='%232563eb'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Aurix Pro Runner — Premium Performance Running Shoes" />
+  <meta property="og:description" content="Responsive cushioning, breathable knit, superior grip. Free shipping + 30‑day returns." />
+  <meta property="og:type" content="product" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop" />
+  <meta property="og:url" content="https://store.example.com/products/aurix-pro-runner" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aurix Pro Runner — Premium Performance Running Shoes" />
+  <meta name="twitter:description" content="Responsive cushioning, breathable knit, superior grip. Free shipping + 30‑day returns." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop" />
+
+  <!-- Preload first hero image -->
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop" imagesrcset="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop 1600w" imagesizes="100vw" />
+
+  <!-- Product JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Product",
+    "name": "Aurix Pro Runner",
+    "image": [
+      "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?q=80&w=1600&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1528701800489-20be98f44b56?q=80&w=1600&auto=format&fit=crop"
+    ],
+    "description": "Luxury performance running shoe with breathable knit, responsive foam, and durable traction.",
+    "sku": "AURIX-PR-001",
+    "brand": { "@type": "Brand", "name": "AURIX" },
+    "offers": {
+      "@type": "Offer",
+      "url": "https://store.example.com/products/aurix-pro-runner",
+      "priceCurrency": "USD",
+      "price": "129.00",
+      "priceValidUntil": "2026-12-31",
+      "availability": "https://schema.org/InStock"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "248"
+    }
+  }
+  </script>
+
+  <style>
+    /* ====== Design System (CSS Variables) ====== */
+    :root{
+      --white:#ffffff;
+      --charcoal:#1f2937;
+      --blue:#2563eb;
+      --gold:#fbbf24;
+      --gray:#f3f4f6;
+      --ink:#111111;
+      --muted:#6b7280;
+
+      --radius:14px;
+      --shadow-sm:0 8px 24px rgba(0,0,0,.08);
+      --shadow-md:0 18px 48px rgba(0,0,0,.16);
+
+      --container:1240px;
+      --gap:16px;
+
+      --h-font:"Poppins", system-ui, -apple-system, "Segoe UI", Helvetica, Arial;
+      --b-font:Roboto, system-ui, -apple-system, "Segoe UI", Helvetica, Arial;
+    }
+
+    /* Motion preference */
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+    }
+
+    /* ====== Base ====== */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; background:var(--white); color:var(--charcoal);
+      font-family:var(--b-font); line-height:1.6;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    h1,h2,h3,.heading{font-family:var(--h-font)}
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
+    .container{width:min(100%, var(--container)); margin-inline:auto; padding-inline:20px}
+    .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Focus */
+    :focus-visible{outline:3px solid var(--blue); outline-offset:3px; border-radius:8px}
+
+    /* ====== Header / Navbar (improved) ====== */
+    .header{position:sticky; top:0; z-index:80; background:#ffffff; box-shadow:0 8px 24px rgba(0,0,0,.06)}
+    .nav{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:12px; min-height:68px}
+    .brand{display:flex; gap:10px; align-items:center; font-weight:900}
+    .logo-img{display:block; width:36px; height:36px; border-radius:10px}
+    .nav__center{display:none; gap:14px; justify-content:center}
+    @media (min-width:900px){.nav__center{display:flex}}
+    .nav__link{padding:8px 6px; font-weight:700; color:#374151}
+    .nav__link:hover{color:#111}
+    .nav__right{display:flex; align-items:center; gap:8px}
+    .search{display:flex; align-items:center; background:var(--gray); border-radius:999px; padding:6px 10px}
+    .search input{border:0; outline:0; background:transparent; font:inherit; min-width:140px}
+    .icon-btn{display:grid; place-items:center; width:40px; height:40px; border-radius:10px; background:var(--gray)}
+    .cart-count{min-width:18px; height:18px; border-radius:999px; display:inline-grid; place-items:center; background:var(--blue); color:#fff; font-size:12px; margin-left:-6px}
+
+    /* ====== Main Grid ====== */
+    .product{display:grid; gap:20px; padding-block:20px}
+    @media (min-width:1100px){.product{grid-template-columns:1.15fr .85fr}}
+
+    /* ====== Gallery: carousel + thumbs (smaller) ====== */
+    .gallery{position:relative; background:#fff; border:1px solid #eee; border-radius:16px; padding:12px}
+    .carousel{position:relative; overflow:hidden; border-radius:12px}
+    .carousel__track{display:flex; transition:transform 520ms ease}
+    .slide{min-width:100%; height:48svh; background:#e5e7eb}     /* reduced height */
+    @media (min-width:900px){.slide{height:62svh}}               /* reduced desktop height */
+    .slide__img{width:100%; height:100%; object-fit:cover; transition:transform .3s ease}
+    .zoom:hover .slide__img{transform:scale(1.06)}
+    .c-ctrl{position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:999px; background:rgba(31,41,55,.55); color:#fff; display:grid; place-items:center; z-index:2}
+    .c-prev{left:10px} .c-next{right:10px}
+    .c-dots{position:absolute; bottom:8px; left:0; right:0; display:flex; justify-content:center; gap:8px}
+    .dot{width:8px; height:8px; border-radius:999px; background:#e5e7eb} .dot--active{background:#111}
+    .thumbs{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:10px}
+    .thumb{height:64px; border:1px solid #eee; border-radius:8px; overflow:hidden; cursor:pointer; background:#fff}
+    .thumb img{width:100%; height:100%; object-fit:cover; transition:transform .2s ease}
+    .thumb:hover img{transform:scale(1.05)}
+    .thumb--active{outline:2px solid var(--blue)}
+
+    /* ====== Details ====== */
+    .details{position:relative; background:#fff; border:1px solid #eee; border-radius:16px; padding:16px}
+    .title-xl{font-size: clamp(26px, 4.8vw, 40px); line-height:1.1; margin:0 0 6px}
+    .rating{display:flex; gap:10px; align-items:center}
+    .stars{color:#f59e0b} .muted{color:var(--muted)}
+    .price{display:flex; align-items:baseline; gap:10px; margin:8px 0}
+    .price__now{font-size:22px; font-weight:900}
+    .price__old{text-decoration:line-through; color:#9ca3af}
+    .desc{color:#4b5563}
+    .stock{font-weight:800; color:#059669}
+
+    .sizes,.colors,.qty{margin-top:14px}
+    .sizes__grid{display:grid; grid-template-columns:repeat(6,1fr); gap:8px}
+    .size{display:grid; place-items:center; border:1px solid #e5e7eb; border-radius:10px; padding:10px; font-weight:800; cursor:pointer; background:#fff; position:relative; overflow:hidden; transition:transform .18s ease, box-shadow .18s ease}
+    .size:hover{transform:translateY(-2px); box-shadow:var(--shadow-sm)}
+    .size[aria-checked="true"]{outline:2px solid var(--ink)}
+    .swatches{display:flex; gap:8px}
+    .swatch{width:32px; height:32px; border-radius:999px; border:2px solid #e5e7eb; cursor:pointer}
+    .swatch[aria-checked="true"]{border-color:var(--ink)}
+    .qty-controls{display:flex; align-items:center; gap:10px}
+    .qty-controls button{width:36px; height:36px; border-radius:10px; border:1px solid #e5e7eb; background:#fff; font-weight:900}
+    .cta{display:grid; grid-template-columns:1fr; gap:10px; margin-top:14px}
+    @media (min-width:520px){.cta{grid-template-columns:1fr 1fr}}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 16px; border-radius:12px; border:1px solid #e5e7eb; font-weight:800; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease, background .18s ease}
+    .btn--primary{background:var(--ink); color:#fff; border-color:var(--ink)}
+    .btn--primary:hover{transform:translateY(-2px); box-shadow:var(--shadow-md)}
+    .btn--secondary{background:var(--blue); color:#fff; border-color:var(--blue)}
+    .btn--secondary:hover{transform:translateY(-2px); box-shadow:var(--shadow-md)}
+
+    .badges{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:16px}
+    @media (min-width:800px){.badges{grid-template-columns:repeat(4,1fr)}}
+    .badge{background:var(--gray); border:1px solid #e5e7eb; border-radius:12px; padding:12px; display:flex; gap:10px; align-items:center}
+
+    /* ====== Product Info Accordion ====== */
+    .accordion{margin-top:18px; border:1px solid #e5e7eb; border-radius:14px; overflow:hidden}
+    .acc__item+.acc__item{border-top:1px solid #e5e7eb}
+    .acc__btn{all:unset; display:flex; align-items:center; justify-content:space-between; width:100%; padding:14px 16px; cursor:pointer; font-weight:800}
+    .acc__panel{display:grid; grid-template-rows:0fr; transition:grid-template-rows .26s ease}
+    .acc__panel[aria-hidden="false"]{grid-template-rows:1fr}
+    .acc__inner{overflow:hidden; padding:0 16px 14px; color:#4b5563}
+
+    /* ====== Reviews ====== */
+    .reviews{padding:26px 0}
+    .summary{display:grid; gap:12px; grid-template-columns:1fr}
+    @media (min-width:900px){.summary{grid-template-columns:280px 1fr auto}}
+    .summary__score{font-size:38px; font-weight:900}
+    .bar{height:10px; background:#e5e7eb; border-radius:999px; overflow:hidden}
+    .bar__fill{height:100%; background:var(--ink); width:80%}
+    .sort{display:flex; gap:10px; align-items:center}
+    .select{border:1px solid #e5e7eb; border-radius:10px; padding:8px 10px; background:#fff}
+    .review-list{display:grid; grid-template-columns:1fr; gap:12px; margin-top:16px}
+    @media (min-width:900px){.review-list{grid-template-columns:repeat(3,1fr)}}
+    .review{border:1px solid #e5e7eb; border-radius:12px; padding:14px; background:#fff; display:grid; gap:8px}
+    .r-head{display:flex; gap:10px; align-items:center}
+    .avatar{width:44px; height:44px; border-radius:50%; object-fit:cover}
+    .helpful{display:inline-flex; gap:8px; align-items:center; border:1px solid #e5e7eb; border-radius:999px; padding:6px 10px; cursor:pointer; background:#fff}
+    .load-more{display:flex; justify-content:center; margin-top:12px}
+
+    /* ====== Related & Recently Viewed ====== */
+    .related,.recent{padding:26px 0}
+    .rel__wrap,.rec__wrap{position:relative}
+    .track{display:flex; gap:12px; transition:transform 420ms ease; will-change:transform; overflow:hidden}
+    .card{min-width:240px; background:#fff; border:1px solid #e5e7eb; border-radius:14px; overflow:hidden; transition:transform .18s ease, box-shadow .18s ease}
+    .card:hover{transform:translateY(-4px); box-shadow:var(--shadow-sm)}
+    .card__img{aspect-ratio:4/3; object-fit:cover}
+    .card__meta{padding:10px}
+    .ctrl{position:absolute; top:40%; width:40px; height:40px; border-radius:999px; background:var(--ink); color:#fff; display:grid; place-items:center}
+    .ctrl--prev{left:-6px} .ctrl--next{right:-6px}
+    .quick{margin-top:8px; width:100%}
+
+    /* ====== Footer ====== */
+    .footer{background:var(--charcoal); color:#e5e7eb; padding:36px 0}
+    .foot__grid{display:grid; grid-template-columns:1fr; gap:18px}
+    @media (min-width:900px){.foot__grid{grid-template-columns:2fr 1fr 1fr 1.5fr}}
+    .foot__links a{display:block; color:#cbd5e1; padding:6px 0}
+    .newsletter{display:grid; grid-template-columns:1fr auto; gap:8px}
+    .newsletter input{border:1px solid #334155; border-radius:10px; padding:10px; background:#0b1220; color:#fff}
+    .footer small{display:block; margin-top:12px; color:#94a3b8}
+
+    /* ====== Reveal ====== */
+    .reveal{opacity:0; transform:translateY(16px)}
+    .reveal.is-visible{opacity:1; transform:translateY(0); transition:opacity .6s ease, transform .6s ease}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Aurix home">
+        <img class="logo-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='12' width='64' height='64' fill='%23111111'/%3E%3Cpath d='M10 44c14-4 30-12 44-22-7 9-15 16-26 21-9 4-16 5-18 1z' fill='%23fbbf24'/%3E%3C/svg%3E" alt="AURIX logo" width="36" height="36" />
+        <span class="heading">AURIX</span>
+      </a>
+      <nav class="nav__center" aria-label="Primary">
+        <a class="nav__link" href="#home">Home</a>
+        <a class="nav__link" href="#shop">Shop</a>
+        <a class="nav__link" href="#categories">Categories</a>
+        <a class="nav__link" href="#deals">Deals</a>
+        <a class="nav__link" href="#contact">Contact</a>
+      </nav>
+      <div class="nav__right">
+        <label class="search" aria-label="Search">
+          🔎 <input type="search" placeholder="Search products" aria-label="Search products" />
+        </label>
+        <button class="icon-btn" aria-label="Wishlist">♡</button>
+        <a class="icon-btn" href="#cart" aria-label="Cart">🛒</a>
+        <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Product main grid -->
+  <main class="container product" id="home">
+    <!-- Gallery -->
+    <section class="gallery reveal" aria-label="Product gallery">
+      <div class="carousel zoom" aria-roledescription="carousel">
+        <button class="c-ctrl c-prev" id="prevSlide" aria-label="Previous image">‹</button>
+        <button class="c-ctrl c-next" id="nextSlide" aria-label="Next image">›</button>
+        <div class="carousel__track" id="carouselTrack">
+          <figure class="slide"><img class="slide__img" src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop" alt="Aurix Pro Runner on city street" width="1600" height="900" /></figure>
+          <figure class="slide"><img class="slide__img" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1600&auto=format&fit=crop" alt="Aurix Pro Runner breathable knit close-up" width="1600" height="900" /></figure>
+          <figure class="slide"><img class="slide__img" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?q=80&w=1600&auto=format&fit=crop" alt="Aurix Pro Runner outsole traction detail" width="1600" height="900" /></figure>
+          <figure class="slide"><img class="slide__img" loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1528701800489-20be98f44b56?q=80&w=1600&auto=format&fit=crop" alt="Aurix Pro Runner lifestyle" width="1600" height="900" /></figure>
+        </div>
+        <div class="c-dots" id="carouselDots" aria-hidden="true"></div>
+      </div>
+      <div class="thumbs" id="thumbs" aria-label="Thumbnails">
+        <button class="thumb thumb--active" aria-label="Show image 1"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=400&auto=format&fit=crop" alt="" width="400" height="250" /></button>
+        <button class="thumb" aria-label="Show image 2"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=400&auto=format&fit=crop" alt="" width="400" height="250" /></button>
+        <button class="thumb" aria-label="Show image 3"><img src="https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?q=80&w=400&auto=format&fit=crop" alt="" width="400" height="250" /></button>
+        <button class="thumb" aria-label="Show image 4"><img src="https://images.unsplash.com/photo-1528701800489-20be98f44b56?q=80&w=400&auto=format&fit=crop" alt="" width="400" height="250" /></button>
+      </div>
+    </section>
+
+    <!-- Details -->
+    <aside class="details reveal" aria-label="Product details">
+      <h1 class="title-xl">Aurix Pro Runner</h1>
+      <div class="rating" aria-label="Average rating 4.8 out of 5 from 248 reviews">
+        <span class="stars">★★★★★</span>
+        <span>4.8</span>
+        <a href="#reviews" class="muted">(248 reviews)</a>
+      </div>
+      <div class="price">
+        <span class="price__now">$129.00</span>
+        <span class="price__old" aria-label="Original price">$159.00</span>
+        <span style="background:var(--gold); color:#111; padding:4px 8px; border-radius:999px; font-weight:800">Save $30</span>
+      </div>
+      <p class="desc">Responsive foam. Breathable knit. Built to go farther with less fatigue.</p>
+      <p class="stock" id="stockText">In Stock</p>
+
+      <div class="sizes" role="radiogroup" aria-label="Choose size">
+        <strong>Size</strong>
+        <div class="sizes__grid" id="sizeGrid">
+          <button class="size" role="radio" aria-checked="false">7</button>
+          <button class="size" role="radio" aria-checked="false">7.5</button>
+          <button class="size" role="radio" aria-checked="true">8</button>
+          <button class="size" role="radio" aria-checked="false">8.5</button>
+          <button class="size" role="radio" aria-checked="false">9</button>
+          <button class="size" role="radio" aria-checked="false">10</button>
+        </div>
+      </div>
+
+      <div class="colors" role="radiogroup" aria-label="Choose color">
+        <strong>Color</strong>
+        <div class="swatches" id="colorSwatches">
+          <button class="swatch" role="radio" aria-checked="true" style="background:#111" aria-label="Jet Black" data-image="0"></button>
+          <button class="swatch" role="radio" aria-checked="false" style="background:#2563eb" aria-label="Accent Blue" data-image="1"></button>
+          <button class="swatch" role="radio" aria-checked="false" style="background:#cfd4dc" aria-label="Light Gray" data-image="2"></button>
+        </div>
+      </div>
+
+      <div class="qty" aria-label="Select quantity">
+        <strong>Quantity</strong>
+        <div class="qty-controls">
+          <button type="button" id="qtyMinus" aria-label="Decrease quantity">−</button>
+          <span id="qtyValue" aria-live="polite">1</span>
+          <button type="button" id="qtyPlus" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <div class="cta">
+        <button class="btn btn--primary" id="addToCart" aria-label="Add to cart">Add to Cart</button>
+        <button class="btn btn--secondary">Buy Now</button>
+      </div>
+
+      <p class="muted" style="margin-top:12px">Free delivery in 2–4 days · 30‑day free returns</p>
+
+      <div class="badges" aria-label="Trust badges">
+        <div class="badge">🔒 <span>Secure Checkout</span></div>
+        <div class="badge">🚚 <span>Free Shipping</span></div>
+        <div class="badge">💳 <span>Money Back</span></div>
+        <div class="badge">🕑 <span>24/7 Support</span></div>
+      </div>
+
+      <div class="accordion" id="productInfo">
+        <div class="acc__item">
+          <button class="acc__btn" aria-expanded="false" aria-controls="feat">⚡ Features</button>
+          <div class="acc__panel" id="feat" role="region" aria-hidden="true">
+            <div class="acc__inner">Breathable knit upper, responsive EVA foam, heel crash pad, multi‑surface traction, reflective accents.</div>
+          </div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__btn" aria-expanded="false" aria-controls="specs">🧩 Specifications</button>
+          <div class="acc__panel" id="specs" role="region" aria-hidden="true">
+            <div class="acc__inner">Weight: 255g (US 8) · Drop: 8mm · Stack: 30/22mm · Fit: true to size.</div>
+          </div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__btn" aria-expanded="false" aria-controls="care">🧼 Care Instructions</button>
+          <div class="acc__panel" id="care" role="region" aria-hidden="true">
+            <div class="acc__inner">Remove insoles. Hand wash with mild soap. Air dry. Do not machine dry.</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Reviews -->
+  <section id="reviews" class="container reviews reveal" aria-labelledby="reviews-title">
+    <h2 id="reviews-title" class="heading" style="font-size:28px; margin:0 0 10px">Customer Reviews</h2>
+    <div class="summary">
+      <div>
+        <div class="summary__score" aria-label="Overall rating">4.8</div>
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <div class="muted">Based on 248 reviews</div>
+      </div>
+      <div>
+        <div class="bar" aria-label="5 star 80%"><div class="bar__fill" style="width:80%"></div></div>
+        <div class="bar" aria-label="4 star 15%" style="margin-top:6px"><div class="bar__fill" style="width:60%; background:#374151"></div></div>
+        <div class="bar" aria-label="3 star 5%" style="margin-top:6px"><div class="bar__fill" style="width:20%; background:#9ca3af"></div></div>
+      </div>
+      <div class="sort">
+        <label for="sortSelect" class="sr-only">Sort reviews</label>
+        <select id="sortSelect" class="select" aria-label="Sort reviews">
+          <option value="newest">Newest</option>
+          <option value="highest">Highest Rated</option>
+          <option value="lowest">Lowest Rated</option>
+          <option value="helpful">Most Helpful</option>
+        </select>
+        <button class="btn btn--secondary btn--sm" style="padding:10px 12px">Write a Review</button>
+      </div>
+    </div>
+
+    <div class="review-list" id="reviewList" aria-live="polite"></div>
+    <div class="load-more"><button class="btn" id="loadMore">Load More</button></div>
+  </section>
+
+  <!-- Related Products -->
+  <section class="container related reveal" aria-labelledby="related-title">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+      <h2 id="related-title" class="heading" style="font-size:28px; margin:0">Related Products</h2>
+      <div>
+        <button class="ctrl ctrl--prev" id="relPrev" aria-label="Previous products">‹</button>
+        <button class="ctrl ctrl--next" id="relNext" aria-label="Next products">›</button>
+      </div>
+    </div>
+    <div class="rel__wrap">
+      <div class="track" id="relTrack">
+        <article class="card">
+          <img class="card__img" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=800&auto=format&fit=crop" alt="Aurix StreetFly" width="800" height="600" loading="lazy" decoding="async" />
+        <div class="card__meta"><strong>Aurix StreetFly</strong><div>$119</div><button class="btn quick" data-name="Aurix StreetFly">Quick Add</button></div></article>
+        <article class="card">
+          <img class="card__img" src="https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?q=80&w=800&auto=format&fit=crop" alt="Aurix TrailGrip" width="800" height="600" loading="lazy" decoding="async" />
+        <div class="card__meta"><strong>Aurix TrailGrip</strong><div>$139</div><button class="btn quick" data-name="Aurix TrailGrip">Quick Add</button></div></article>
+        <article class="card">
+          <img class="card__img" src="https://images.unsplash.com/photo-1528701800489-20be98f44b56?q=80&w=800&auto=format&fit=crop" alt="Aurix ZoomBolt" width="800" height="600" loading="lazy" decoding="async" />
+        <div class="card__meta"><strong>Aurix ZoomBolt</strong><div>$149</div><button class="btn quick" data-name="Aurix ZoomBolt">Quick Add</button></div></article>
+        <article class="card">
+          <img class="card__img" src="https://images.unsplash.com/photo-1529338296731-c4280a44fc48?q=80&w=800&auto=format&fit=crop" alt="Aurix CloudRun" width="800" height="600" loading="lazy" decoding="async" />
+        <div class="card__meta"><strong>Aurix CloudRun</strong><div>$109</div><button class="btn quick" data-name="Aurix CloudRun">Quick Add</button></div></article>
+        <article class="card">
+          <img class="card__img" src="https://images.unsplash.com/photo-1539185441755-769473a23570?q=80&w=800&auto=format&fit=crop" alt="Aurix CitySprint" width="800" height="600" loading="lazy" decoding="async" />
+        <div class="card__meta"><strong>Aurix CitySprint</strong><div>$99</div><button class="btn quick" data-name="Aurix CitySprint">Quick Add</button></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recently Viewed -->
+  <section class="container recent reveal" aria-labelledby="recent-title">
+    <h2 id="recent-title" class="heading" style="font-size:24px; margin:0 0 8px">Recently Viewed</h2>
+    <div class="rec__wrap">
+      <div class="track" id="recTrack" style="gap:10px"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container foot__grid">
+      <div>
+        <div class="heading" style="font-size:22px; margin-bottom:6px">AURIX</div>
+        <p>Premium gear engineered for performance and comfort.</p>
+        <div style="display:flex; gap:10px; margin-top:8px" aria-label="Social links">
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Twitter">t</a>
+          <a href="#" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <nav class="foot__links" aria-label="About Us">
+        <strong>About Us</strong>
+        <a href="#">Our Story</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Careers</a>
+      </nav>
+      <nav class="foot__links" aria-label="Customer Service">
+        <strong>Customer Service</strong>
+        <a href="#">Help Center</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+      </nav>
+      <div>
+        <strong>Newsletter</strong>
+        <form class="newsletter" id="newsletter">
+          <label for="newsEmail" class="sr-only">Email</label>
+          <input id="newsEmail" type="email" placeholder="you@example.com" required />
+          <button class="btn btn--secondary">Subscribe</button>
+        </form>
+        <small>© <span id="year"></span> AURIX. All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Utilities =====
+    const $ = (s, c=document)=>c.querySelector(s);
+    const $$ = (s, c=document)=>Array.from(c.querySelectorAll(s));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Header shadow
+    const header = $('#header');
+    const onScrollHeader = ()=> header.classList.toggle('header--shadow', window.scrollY > 6);
+    onScrollHeader(); window.addEventListener('scroll', onScrollHeader, {passive:true});
+    $('#year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const revealables = $$('.reveal');
+    const io = new IntersectionObserver((entries, obs)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-visible'); obs.unobserve(e.target); }});
+    }, {threshold:0.18, rootMargin:'80px'});
+    revealables.forEach(el=>io.observe(el));
+
+    // ===== Hero Carousel =====
+    const track = $('#carouselTrack');
+    const slides = $$('.slide', track);
+    const dotsWrap = $('#carouselDots');
+    let cIndex = 0, autoId;
+
+    function buildDots(){
+      dotsWrap.innerHTML = '';
+      slides.forEach((_,i)=>{
+        const d = document.createElement('span');
+        d.className = 'dot' + (i===cIndex?' dot--active':'');
+        d.addEventListener('click', ()=>go(i));
+        dotsWrap.appendChild(d);
+      });
+    }
+    function go(i){
+      cIndex = (i + slides.length) % slides.length;
+      track.style.transform = `translateX(-${cIndex*100}%)`;
+      $$('.dot', dotsWrap).forEach((n,j)=>n.classList.toggle('dot--active', j===cIndex));
+      $$('#thumbs .thumb').forEach((t,j)=>t.classList.toggle('thumb--active', j===cIndex));
+    }
+    function next(){ go(cIndex+1); }
+    function prev(){ go(cIndex-1); }
+    $('#nextSlide').addEventListener('click', ()=>{ next(); autoplay(); });
+    $('#prevSlide').addEventListener('click', ()=>{ prev(); autoplay(); });
+    $('.carousel').addEventListener('mouseenter', ()=>clearInterval(autoId));
+    $('.carousel').addEventListener('mouseleave', autoplay);
+
+    // Swipe
+    let sx=null;
+    track.addEventListener('touchstart', e=>{ sx = e.touches[0].clientX; }, {passive:true});
+    track.addEventListener('touchmove', e=>{
+      if(sx==null) return;
+      const dx = e.touches[0].clientX - sx;
+      if(Math.abs(dx) > 40){ dx<0 ? next() : prev(); autoplay(); sx=null; }
+    }, {passive:true});
+
+    // Thumbnails
+    $$('#thumbs .thumb').forEach((b,i)=>{
+      b.addEventListener('mouseenter', ()=>{ if(!reduceMotion) go(i); });
+      b.addEventListener('click', ()=> go(i));
+    });
+
+    function autoplay(){
+      clearInterval(autoId);
+      if(!reduceMotion) autoId = setInterval(next, 4500);
+    }
+    buildDots(); go(0); autoplay();
+
+    // ===== Size selector (radio) =====
+    const sizeButtons = $$('.size');
+    sizeButtons.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        sizeButtons.forEach(b=>b.setAttribute('aria-checked','false'));
+        btn.setAttribute('aria-checked','true');
+      });
+      btn.addEventListener('keydown', e=>{
+        const idx = sizeButtons.indexOf(btn);
+        if(e.key==='ArrowRight' || e.key==='ArrowDown'){ sizeButtons[(idx+1)%sizeButtons.length].focus(); }
+        if(e.key==='ArrowLeft' || e.key==='ArrowUp'){ sizeButtons[(idx-1+sizeButtons.length)%sizeButtons.length].focus(); }
+      });
+    });
+
+    // ===== Color swatches: change first slide on select =====
+    const swatches = $$('.swatch');
+    swatches.forEach(sw=>{
+      sw.addEventListener('click', ()=>{
+        swatches.forEach(s=>s.setAttribute('aria-checked','false'));
+        sw.setAttribute('aria-checked','true');
+        const idx = Number(sw.dataset.image) || 0;
+        go(idx);
+      });
+    });
+
+    // ===== Quantity & Cart =====
+    let qty = 1;
+    const qtyValue = $('#qtyValue');
+    $('#qtyPlus').addEventListener('click', ()=>{ qty = Math.min(10, qty+1); qtyValue.textContent = qty; });
+    $('#qtyMinus').addEventListener('click', ()=>{ qty = Math.max(1, qty-1); qtyValue.textContent = qty; });
+
+    const cartCount = $('#cartCount');
+    $('#addToCart').addEventListener('click', ()=>{
+      const current = parseInt(cartCount.textContent||'0',10);
+      cartCount.textContent = String(current + qty);
+      // toast
+      const t = document.createElement('div');
+      t.textContent = 'Added to cart';
+      Object.assign(t.style,{position:'fixed',right:'16px',bottom:'16px',background:'#111',color:'#fff',padding:'10px 12px',borderRadius:'10px',boxShadow:'0 8px 24px rgba(0,0,0,.2)',opacity:'0',transform:'translateY(6px)',zIndex:'70'});
+      document.body.appendChild(t);
+      requestAnimationFrame(()=>{ t.style.transition='opacity .3s ease, transform .3s ease'; t.style.opacity='1'; t.style.transform='translateY(0)'; });
+      setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(), 300); }, 1600);
+    });
+
+    // ===== Accordion =====
+    $$('.acc__btn').forEach(btn=>{
+      const panel = document.getElementById(btn.getAttribute('aria-controls'));
+      btn.addEventListener('click', ()=>{
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!isOpen));
+        panel.setAttribute('aria-hidden', String(isOpen));
+      });
+    });
+
+    // ===== Reviews (dynamic rendering, sorting, helpful votes) =====
+    const allReviews = [
+      {id:1, name:'Jamie', date:'2025-06-02', rating:5, helpful:22, text:'PR on my 5K — bounce is unreal.', avatar:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=128&auto=format&fit=crop'},
+      {id:2, name:'Priya', date:'2025-05-20', rating:5, helpful:31, text:'Locked-in fit and zero hotspots after a long run.', avatar:'https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=128&auto=format&fit=crop'},
+      {id:3, name:'Marco', date:'2025-04-11', rating:4, helpful:12, text:'Great grip in rain. Slightly firm at first.', avatar:'https://images.unsplash.com/photo-1544006659-f0b21884ce1d?q=80&w=128&auto=format&fit=crop'},
+      {id:4, name:'Liz', date:'2025-03-15', rating:5, helpful:18, text:'Breathable upper keeps my feet cool.', avatar:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=128&auto=format&fit=crop'},
+      {id:5, name:'Aiden', date:'2025-02-01', rating:3, helpful:6, text:'Nice shoe but runs a bit narrow for me.', avatar:'https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=128&auto=format&fit=crop'},
+      {id:6, name:'Riley', date:'2025-01-20', rating:5, helpful:15, text:'Daily trainer that doubles for tempo days.', avatar:'https://images.unsplash.com/photo-1544006659-f0b21884ce1d?q=80&w=128&auto=format&fit=crop'}
+    ];
+    let page = 0, pageSize = 3, sortMode = 'newest';
+    const listEl = $('#reviewList');
+
+    function sortReviews(data){
+      const d = [...data];
+      if(sortMode==='newest') return d.sort((a,b)=>new Date(b.date)-new Date(a.date));
+      if(sortMode==='highest') return d.sort((a,b)=>b.rating-a.rating);
+      if(sortMode==='lowest') return d.sort((a,b)=>a.rating-b.rating);
+      if(sortMode==='helpful') return d.sort((a,b)=>b.helpful-a.helpful);
+      return d;
+    }
+    function starString(n){ return '★★★★★'.slice(0,n) + '☆☆☆☆☆'.slice(0,5-n); }
+    function renderPage(reset=false){
+      if(reset){ listEl.innerHTML=''; page=0; }
+      const data = sortReviews(allReviews).slice(page*pageSize, (page+1)*pageSize);
+      data.forEach(r=>{
+        const card = document.createElement('article');
+        card.className='review';
+        card.innerHTML = `
+          <div class="r-head">
+            <img class="avatar" src="${r.avatar}" alt="Avatar of ${r.name}" width="44" height="44" loading="lazy" decoding="async" />
+            <div><strong>${r.name}</strong><div class="muted" style="font-size:12px">${new Date(r.date).toLocaleDateString()}</div></div>
+          </div>
+          <div class="stars" aria-label="Rating ${r.rating} out of 5">${starString(r.rating)}</div>
+          <p>${r.text}</p>
+          <button class="helpful" aria-pressed="false" data-id="${r.id}" aria-label="Mark review helpful">👍 <span>${r.helpful}</span></button>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+    renderPage(true);
+    $('#loadMore').addEventListener('click', ()=>{ page++; renderPage(false); if((page+1)*pageSize >= allReviews.length) $('#loadMore').disabled = true; });
+    $('#sortSelect').addEventListener('change', (e)=>{ sortMode = e.target.value; renderPage(true); $('#loadMore').disabled = false; });
+
+    listEl.addEventListener('click', (e)=>{
+      const b = e.target.closest('.helpful'); if(!b) return;
+      const id = Number(b.dataset.id);
+      const r = allReviews.find(x=>x.id===id);
+      if(!r) return;
+      if(b.getAttribute('aria-pressed')==='true') return; // one vote per session
+      r.helpful++; b.setAttribute('aria-pressed','true'); b.querySelector('span').textContent = r.helpful;
+    });
+
+    // ===== Related products slider =====
+    const relTrack = $('#relTrack'); let relIndex = 0;
+    function relSlide(dir){
+      const cards = $$('.card', relTrack);
+      const vw = window.innerWidth;
+      const visible = vw >= 1300 ? 5 : (vw >= 1000 ? 4 : (vw >= 700 ? 3 : 2));
+      const max = Math.max(0, cards.length - visible);
+      relIndex = Math.min(max, Math.max(0, relIndex + dir));
+      const w = cards[0].getBoundingClientRect().width + 12;
+      relTrack.style.transform = `translateX(-${relIndex * w}px)`;
+    }
+    $('#relPrev').addEventListener('click', ()=>relSlide(-1));
+    $('#relNext').addEventListener('click', ()=>relSlide(1));
+    window.addEventListener('resize', ()=>relSlide(0));
+    relSlide(0);
+
+    // Quick Add from related
+    relTrack.addEventListener('click', (e)=>{
+      const btn = e.target.closest('.quick'); if(!btn) return;
+      const current = parseInt(cartCount.textContent||'0',10);
+      cartCount.textContent = String(current + 1);
+      const t = document.createElement('div');
+      t.textContent = `${btn.dataset.name} added`;
+      Object.assign(t.style,{position:'fixed',right:'16px',bottom:'16px',background:'#111',color:'#fff',padding:'10px 12px',borderRadius:'10px',opacity:'0',transform:'translateY(6px)',zIndex:'70'});
+      document.body.appendChild(t);
+      requestAnimationFrame(()=>{ t.style.transition='opacity .3s ease, transform .3s ease'; t.style.opacity='1'; t.style.transform='translateY(0)'; });
+      setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(), 300); }, 1400);
+    });
+
+    // ===== Recently Viewed (localStorage) =====
+    const REC_KEY = 'aurix_recent';
+    function pushRecent(item){
+      const arr = JSON.parse(localStorage.getItem(REC_KEY) || '[]').filter(i=>i.src!==item.src);
+      arr.unshift(item); if(arr.length>12) arr.pop();
+      localStorage.setItem(REC_KEY, JSON.stringify(arr));
+    }
+    // current product as recent
+    pushRecent({ name:'Aurix Pro Runner', price:129, src:'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=400&auto=format&fit=crop' });
+
+    function renderRecent(){
+      const strip = $('#recTrack'); strip.innerHTML='';
+      const arr = JSON.parse(localStorage.getItem(REC_KEY) || '[]');
+      arr.forEach(p=>{
+        const c = document.createElement('article');
+        c.className='card'; c.style.minWidth = '180px';
+        c.innerHTML = `
+          <img class="card__img" src="${p.src}" alt="${p.name}" width="400" height="300" loading="lazy" decoding="async" />
+          <div class="card__meta"><div>${p.name}</div><div class="muted">$${p.price}</div></div>
+        `;
+        strip.appendChild(c);
+      });
+    }
+    renderRecent();
+  </script>
+</body>
+</html>

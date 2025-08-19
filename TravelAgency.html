@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>VoyageX — Explore the world with confidence.</title>
+	<meta name="description" content="VoyageX helps you discover and book unforgettable trips worldwide. Best prices, handpicked stays, and 24/7 support—travel with confidence." />
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect fill='%230a1a2f' width='64' height='64' rx='12'/%3E%3Cpath fill='%2322b8a8' d='M12 36l40-10-12 10 8 12-8 2-9-11-10 9-5-3 10-9-14-0z'/%3E%3Ctext x='10' y='54' font-family='Arial,Helvetica' font-size='14' fill='%23f5f3e7'%3EVX%3C/text%3E%3C/svg%3E" />
+	<link rel="preload" as="image" href="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1920&auto=format&fit=crop" imagesrcset="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1280&auto=format&fit=crop 1280w, https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1920&auto=format&fit=crop 1920w" imagesizes="100vw" />
+
+	<!-- Open Graph -->
+	<meta property="og:title" content="VoyageX — Explore the world with confidence." />
+	<meta property="og:description" content="Handpicked stays, transparent pricing, and 24/7 support. Book your next escape with VoyageX." />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop" />
+	<meta property="og:url" content="https://voyagex.example.com" />
+
+	<!-- Twitter -->
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="VoyageX — Explore the world with confidence." />
+	<meta name="twitter:description" content="Handpicked stays, transparent pricing, and 24/7 support. Book your next escape with VoyageX." />
+	<meta name="twitter:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop" />
+
+	<!-- Poppins font -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+	<script type="application/ld+json">
+	{
+	  "@context": "https://schema.org",
+	  "@type": "Organization",
+	  "name": "VoyageX",
+	  "url": "https://voyagex.example.com",
+	  "logo": "https://voyagex.example.com/logo.png",
+	  "sameAs": [
+	    "https://www.facebook.com/",
+	    "https://www.instagram.com/",
+	    "https://www.twitter.com/"
+	  ]
+	}
+	</script>
+	<script type="application/ld+json" id="faq-json">
+	{
+	  "@context": "https://schema.org",
+	  "@type": "FAQPage",
+	  "mainEntity": [
+	    {
+	      "@type": "Question",
+	      "name": "Can I change or cancel my booking?",
+	      "acceptedAnswer": { "@type": "Answer", "text": "Yes, most bookings support free changes within 24h and flexible cancellation policies. Check your package details." }
+	    },
+	    {
+	      "@type": "Question",
+	      "name": "Do you offer travel insurance?",
+	      "acceptedAnswer": { "@type": "Answer", "text": "We partner with trusted insurers. Add optional coverage during checkout for peace of mind." }
+	    },
+	    {
+	      "@type": "Question",
+	      "name": "Are payments secure?",
+	      "acceptedAnswer": { "@type": "Answer", "text": "All payments are processed via PCI-DSS compliant providers with 3D Secure where applicable." }
+	    },
+	    {
+	      "@type": "Question",
+	      "name": "Do you price match?",
+	      "acceptedAnswer": { "@type": "Answer", "text": "Yes. If you find a lower rate for the same itinerary, we’ll match it—terms apply." }
+	    }
+	  ]
+	}
+	</script>
+
+	<style>
+		/* =========
+		   Design Tokens
+		   ========= */
+		:root {
+			--color-navy: #0a1a2f;
+			--color-navy-90: rgba(10, 26, 47, 0.9);
+			--color-offwhite: #f5f3e7;
+			--color-teal: #22b8a8;
+			--color-teal-600: #15998c;
+			--color-gold: #d4af37;
+			--color-ink: #0f172a;
+			--color-ink-600: #334155;
+			--color-ink-400: #64748b;
+			--color-bg: #ffffff;
+
+			--radius-sm: 10px;
+			--radius-md: 14px;
+			--radius-lg: 18px;
+
+			--shadow-sm: 0 6px 18px rgba(10, 26, 47, 0.12);
+			--shadow-md: 0 12px 30px rgba(10, 26, 47, 0.18);
+			--shadow-lg: 0 18px 42px rgba(10, 26, 47, 0.24);
+
+			--container: 1200px;
+
+			--transition-fast: 180ms ease;
+			--transition-med: 240ms ease;
+		}
+
+		/* Motion preferences */
+		@media (prefers-reduced-motion: reduce) {
+			* {
+				animation: none !important;
+				transition: none !important;
+				scroll-behavior: auto !important;
+			}
+		}
+
+		/* Base */
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			margin: 0;
+			font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+			color: var(--color-ink);
+			background: var(--color-bg);
+			line-height: 1.55;
+		}
+		img { max-width: 100%; display: block; }
+		a { color: inherit; text-decoration: none; }
+		.container { width: min(100%, var(--container)); margin-inline: auto; padding-inline: 20px; }
+		.section { padding: clamp(56px, 8vw, 96px) 0; }
+		.section__head { margin-bottom: 18px; }
+		.section__eyebrow { color: var(--color-teal); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
+		.section__title { margin: 6px 0 10px; font-size: clamp(22px, 4.8vw, 36px); }
+		.section__subtitle { color: var(--color-ink-400); max-width: 70ch; }
+
+		/* Focus styles */
+		:focus-visible {
+			outline: 3px solid var(--color-teal);
+			outline-offset: 3px;
+			border-radius: 6px;
+		}
+
+		/* Buttons */
+		.btn {
+			display: inline-flex; align-items: center; justify-content: center;
+			gap: 10px; font-weight: 800; letter-spacing: .2px;
+			border: 0; cursor: pointer; border-radius: var(--radius-md);
+			padding: 12px 16px; transition: transform var(--transition-fast), box-shadow var(--transition-med), background var(--transition-med), color var(--transition-med);
+		}
+		.btn--primary {
+			background: linear-gradient(135deg, var(--color-teal), var(--color-teal-600));
+			color: #fff; box-shadow: var(--shadow-sm);
+		}
+		.btn--primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+		.btn--ghost { background: transparent; color: var(--color-ink); border: 1.5px solid #e2e8f0; }
+		.btn--ghost:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+		.btn--sm { padding: 8px 12px; font-size: 14px; }
+
+		/* Navbar */
+		.header { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(1.2) blur(8px); transition: background var(--transition-med), box-shadow var(--transition-med), transform var(--transition-med); }
+		.navbar {
+			display: flex; align-items: center; justify-content: space-between; min-height: 68px; padding: 10px 0;
+			background: color-mix(in srgb, var(--color-offwhite) 70%, transparent);
+		}
+		.header--solid .navbar { background: var(--color-offwhite); box-shadow: var(--shadow-sm); min-height: 58px; }
+		.navbar__brand { display: flex; align-items: center; gap: 10px; font-weight: 900; }
+		.navbar__logo {
+			display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
+			background: var(--color-navy); color: var(--color-offwhite); font-size: 14px; font-weight: 900;
+		}
+		.navbar__links { display: none; gap: 16px; align-items: center; list-style: none; padding: 0; margin: 0; }
+		@media (min-width: 900px) { .navbar__links { display: flex; } }
+		.navbar__link { position: relative; padding: 8px 4px; font-weight: 700; color: var(--color-ink-600); }
+		.navbar__link::after {
+			content: ""; position: absolute; left: 0; bottom: 2px; width: 0%; height: 2px; background: var(--color-teal);
+			transition: width var(--transition-fast);
+		}
+		.navbar__link:hover::after { width: 100%; }
+
+		/* Hero */
+		.hero {
+			position: relative; min-height: min(100svh, 900px); display: grid; align-items: center; overflow: clip; isolation: isolate;
+			color: #fff; background: var(--color-navy);
+		}
+		.hero__bg {
+			position: absolute; inset: 0; z-index: -2;
+			background: linear-gradient(180deg, rgba(10,26,47,.55), rgba(10,26,47,.25)), center/cover no-repeat url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1920&auto=format&fit=crop");
+			opacity: 0; transform: scale(1.03);
+			transition: opacity 900ms ease, transform 900ms ease;
+		}
+		.is-loaded .hero__bg { opacity: 1; transform: scale(1); }
+		.hero__content { padding: clamp(28px, 6vw, 56px) 0; }
+		.hero__eyebrow { color: color-mix(in srgb, var(--color-offwhite) 90%, transparent); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+		.hero__title { font-size: clamp(36px, 7vw, 64px); margin: 10px 0; line-height: 1.05; opacity: 0; transform: translateY(14px); }
+		.hero__text { color: color-mix(in srgb, var(--color-offwhite) 90%, transparent); max-width: 70ch; margin-bottom: 18px; opacity: 0; transform: translateY(14px); }
+		.hero__actions { display: flex; gap: 12px; flex-wrap: wrap; opacity: 0; transform: translateY(14px); }
+		.is-loaded .hero__title, .is-loaded .hero__text, .is-loaded .hero__actions {
+			opacity: 1; transform: translateY(0); transition: opacity 600ms ease, transform 600ms ease;
+		}
+		.hero__trustbar {
+			display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 20px; color: color-mix(in srgb, var(--color-offwhite) 92%, transparent);
+		}
+		.hero__trustitem { display: flex; gap: 10px; align-items: center; background: rgba(0,0,0,.25); padding: 10px 12px; border-radius: var(--radius-md); backdrop-filter: blur(2px); }
+
+		/* Highlights */
+		.highlights { background: var(--color-offwhite); }
+		.highlights__grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+		@media (min-width: 800px) { .highlights__grid { grid-template-columns: repeat(4, 1fr); } }
+		.card {
+			background: #fff; border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm);
+			transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+		}
+		.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+		.card__icon { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: color-mix(in srgb, var(--color-teal) 18%, transparent); color: var(--color-teal); }
+		.card__title { font-weight: 800; margin: 8px 0 4px; }
+		.card__text { color: var(--color-ink-400); }
+
+		/* Destinations */
+		.destinations__grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 12px; }
+		@media (min-width: 700px) { .destinations__grid { grid-template-columns: repeat(3, 1fr); } }
+		@media (min-width: 1100px) { .destinations__grid { grid-template-columns: repeat(6, 1fr); } }
+		.destination {
+			background: #fff; border-radius: var(--radius-lg); overflow: clip; box-shadow: var(--shadow-sm);
+			transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+		}
+		.destination:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+		.destination__media { position: relative; aspect-ratio: 4/3; overflow: clip; }
+		.destination__img { width: 600; height: 450; width: 100%; height: 100%; object-fit: cover; transform: scale(1.03); transition: transform var(--transition-med); }
+		.destination:hover .destination__img { transform: scale(1.08); }
+		.destination__body { padding: 14px; }
+		.destination__title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 900; }
+		.destination__price { color: var(--color-teal); font-weight: 900; }
+		.destination__text { color: var(--color-ink-400); margin: 6px 0 10px; }
+		.destination__cta { font-weight: 800; color: var(--color-navy); display: inline-flex; align-items: center; gap: 8px; }
+		.destination__cta:hover { color: var(--color-teal); }
+
+		/* Packages */
+		.packages__grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 12px; }
+		@media (min-width: 900px) { .packages__grid { grid-template-columns: repeat(3, 1fr); } }
+		.package { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: clip; display: grid; grid-template-rows: auto 1fr auto; }
+		.package__head { padding: 16px; background: color-mix(in srgb, var(--color-teal) 8%, #fff); display: flex; justify-content: space-between; align-items: center; }
+		.package__title { font-weight: 900; }
+		.package__badge { color: var(--color-gold); font-weight: 900; }
+		.package__body { padding: 16px; }
+		.package__meta { color: var(--color-ink-400); margin-bottom: 10px; }
+		.package__list { margin: 0 0 12px 18px; color: var(--color-ink-600); }
+		.package__price { display: flex; align-items: baseline; gap: 10px; }
+		.package__price-old { color: var(--color-ink-400); text-decoration: line-through; }
+		.package__price-new { color: var(--color-teal); font-weight: 900; font-size: 18px; }
+		.package__foot { padding: 16px; display: flex; justify-content: space-between; align-items: center; background: #fff; }
+
+		/* Booking */
+		.booking__form {
+			background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 16px;
+		}
+		.form__grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+		@media (min-width: 840px) { .form__grid { grid-template-columns: repeat(2, 1fr); } }
+		.form__group { display: grid; gap: 6px; }
+		.form__label { font-weight: 800; }
+		.form__input, .form__select, .form__textarea {
+			border: 1.5px solid #e2e8f0; border-radius: var(--radius-md); padding: 12px; font: inherit;
+			transition: border var(--transition-fast), box-shadow var(--transition-fast);
+		}
+		.form__input:focus, .form__select:focus, .form__textarea:focus {
+			border-color: var(--color-teal); box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-teal) 18%, transparent);
+		}
+		.form__error { min-height: 16px; font-size: 12px; color: #b91c1c; }
+		.toast {
+			position: fixed; right: 16px; bottom: 16px; background: var(--color-navy-90); color: var(--color-offwhite);
+			padding: 12px 14px; border-radius: var(--radius-md); box-shadow: var(--shadow-md); opacity: 0; transform: translateY(10px);
+			transition: opacity var(--transition-med), transform var(--transition-med); z-index: 60;
+		}
+		.toast--show { opacity: 1; transform: translateY(0); }
+
+		/* Social Proof (Slider) */
+		.slider { position: relative; overflow: hidden; border-radius: var(--radius-lg); }
+		.slider__track { display: flex; transition: transform var(--transition-med); will-change: transform; }
+		.slider__item { min-width: 100%; background: #fff; padding: 18px; box-shadow: var(--shadow-sm); }
+		@media (min-width: 800px) { .slider__item { min-width: 50%; } }
+		@media (min-width: 1200px) { .slider__item { min-width: 33.3333%; } }
+		.slider__controls { display: flex; gap: 10px; justify-content: flex-end; margin-top: 12px; }
+		.avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+
+		/* FAQ */
+		.faq__list { display: grid; gap: 10px; margin-top: 12px; }
+		.faq__item { background: #fff; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); overflow: clip; }
+		.faq__button {
+			all: unset; display: flex; justify-content: space-between; align-items: center; width: 100%; cursor: pointer; padding: 14px 16px; font-weight: 800;
+		}
+		.faq__icon { transition: transform var(--transition-fast); }
+		.faq__button[aria-expanded="true"] .faq__icon { transform: rotate(180deg); }
+		.faq__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--transition-med); }
+		.faq__panel[aria-hidden="false"] { grid-template-rows: 1fr; }
+		.faq__panel-inner { overflow: hidden; padding: 0 16px 14px; color: var(--color-ink-600); }
+
+		/* Newsletter */
+		.newsletter { background: var(--color-offwhite); border-radius: var(--radius-lg); padding: 18px; display: grid; gap: 10px; }
+		.newsletter__form { display: grid; grid-template-columns: 1fr; gap: 10px; }
+		@media (min-width: 700px) { .newsletter__form { grid-template-columns: 1fr auto; } }
+		.consent { font-size: 12px; color: var(--color-ink-400); }
+
+		/* Footer */
+		.footer { background: var(--color-navy); color: var(--color-offwhite); }
+		.footer__grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+		@media (min-width: 900px) { .footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
+		.footer__title { font-weight: 900; margin-bottom: 10px; }
+		.footer a { color: var(--color-offwhite); }
+		.backtotop {
+			position: fixed; right: 16px; bottom: 80px; opacity: 0; transform: translateY(10px); pointer-events: none;
+			transition: opacity var(--transition-med), transform var(--transition-med); z-index: 60;
+		}
+		.backtotop--show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+		/* Cookie Notice */
+		.cookie {
+			position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 70; background: #fff; border-radius: var(--radius-lg);
+			box-shadow: var(--shadow-md); padding: 12px; display: grid; gap: 10px;
+		}
+		.cookie--hide { display: none; }
+
+		/* Reveal on scroll */
+		.reveal { opacity: 0; transform: translateY(16px); }
+		.reveal.is-visible { opacity: 1; transform: translateY(0); transition: opacity 600ms ease, transform 600ms ease; }
+	</style>
+</head>
+<body>
+	<header class="header" id="header">
+		<div class="navbar container">
+			<a href="#home" class="navbar__brand">
+				<span class="navbar__logo" aria-hidden="true">VX</span>
+				<span>VoyageX</span>
+			</a>
+			<nav aria-label="Primary">
+				<ul class="navbar__links" role="list">
+					<li><a class="navbar__link" href="#home">Home</a></li>
+					<li><a class="navbar__link" href="#destinations">Destinations</a></li>
+					<li><a class="navbar__link" href="#packages">Packages</a></li>
+					<li><a class="navbar__link" href="#reviews">Reviews</a></li>
+					<li><a class="navbar__link" href="#faq">FAQ</a></li>
+					<li><a class="navbar__link" href="#booking">Book</a></li>
+				</ul>
+			</nav>
+			<a href="#booking" class="btn btn--primary btn--sm">Book Now</a>
+		</div>
+	</header>
+
+	<main id="home">
+		<section class="hero" aria-label="Hero">
+			<div class="hero__bg" aria-hidden="true"></div>
+			<div class="container hero__content">
+				<p class="hero__eyebrow">VoyageX</p>
+				<h1 class="hero__title">Explore the world with confidence.</h1>
+				<p class="hero__text">From romantic getaways to once‑in‑a‑lifetime expeditions, VoyageX brings transparent pricing, handpicked stays, and 24/7 support—so you can focus on the journey, not the logistics.</p>
+				<div class="hero__actions">
+					<a href="#booking" class="btn btn--primary" aria-describedby="trustbar">Plan your trip</a>
+					<a href="#destinations" class="btn btn--ghost">Browse destinations</a>
+				</div>
+				<div class="hero__trustbar" id="trustbar" aria-label="Trust indicators">
+					<div class="hero__trustitem"><span aria-hidden="true">👥</span><span>Trusted by <strong>250k+</strong> travelers</span></div>
+					<div class="hero__trustitem" aria-label="Average rating 4.9 out of 5"><span aria-hidden="true">★</span><strong>4.9/5</strong> average rating</div>
+					<div class="hero__trustitem"><span aria-hidden="true">🔒</span><span>Secure payments</span></div>
+				</div>
+			</div>
+		</section>
+
+		<section class="highlights section" aria-labelledby="highlights-title">
+			<div class="container">
+				<header class="section__head reveal">
+					<div class="section__eyebrow">Why VoyageX</div>
+					<h2 class="section__title" id="highlights-title">Travel made effortless</h2>
+					<p class="section__subtitle">Everything you need to book smarter—without the stress.</p>
+				</header>
+				<div class="highlights__grid">
+					<article class="card reveal" aria-label="Best Price Guarantee">
+						<div class="card__icon" aria-hidden="true">💸</div>
+						<h3 class="card__title">Best Price Guarantee</h3>
+						<p class="card__text">Transparent rates and price matching on select itineraries.</p>
+					</article>
+					<article class="card reveal" aria-label="Handpicked Stays">
+						<div class="card__icon" aria-hidden="true">🏨</div>
+						<h3 class="card__title">Handpicked Stays</h3>
+						<p class="card__text">Curated hotels and villas that meet our quality bar.</p>
+					</article>
+					<article class="card reveal" aria-label="24/7 Support">
+						<div class="card__icon" aria-hidden="true">🕑</div>
+						<h3 class="card__title">24/7 Support</h3>
+						<p class="card__text">Real humans on call—anywhere, anytime.</p>
+					</article>
+					<article class="card reveal" aria-label="Flexible Plans">
+						<div class="card__icon" aria-hidden="true">🔁</div>
+						<h3 class="card__title">Flexible Plans</h3>
+						<p class="card__text">Change or cancel with confidence on eligible bookings.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section id="destinations" class="section" aria-labelledby="destinations-title">
+			<div class="container">
+				<header class="section__head reveal">
+					<div class="section__eyebrow">Top Destinations</div>
+					<h2 class="section__title" id="destinations-title">Where to next?</h2>
+					<p class="section__subtitle">From iconic cities to hidden gems—find your perfect escape.</p>
+				</header>
+				<div class="destinations__grid">
+					<article class="destination reveal">
+						<div class="destination__media">
+							<img class="destination__img" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=800&auto=format&fit=crop" alt="Paris, France skyline with the Eiffel Tower at sunset" width="800" height="600" loading="lazy" decoding="async" />
+						</div>
+						<div class="destination__body">
+							<div class="destination__title"><span>Paris</span><span class="destination__price">from $899</span></div>
+						<p class="destination__text">Cafés, couture, and culture in the city of lights.</p>
+						<a class="destination__cta" href="#packages" aria-label="View details for Paris">View Details →</a>
+						</div>
+					</article>
+					<article class="destination reveal">
+						<div class="destination__media">
+							<img class="destination__img" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=800&auto=format&fit=crop" alt="Bali beach with palm trees and turquoise waters" width="800" height="600" loading="lazy" decoding="async" />
+						</div>
+						<div class="destination__body">
+							<div class="destination__title"><span>Bali</span><span class="destination__price">from $799</span></div>
+							<p class="destination__text">Lush jungles, surf breaks, and serene temples.</p>
+							<a class="destination__cta" href="#packages" aria-label="View details for Bali">View Details →</a>
+						</div>
+					</article>
+					<article class="destination reveal">
+						<div class="destination__media">
+							<img class="destination__img" src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=800&auto=format&fit=crop" alt="Tokyo skyline with Tokyo Tower at dusk" width="800" height="600" loading="lazy" decoding="async" />
+						</div>
+						<div class="destination__body">
+							<div class="destination__title"><span>Tokyo</span><span class="destination__price">from $1,099</span></div>
+							<p class="destination__text">Cutting-edge cuisine and timeless tradition.</p>
+							<a class="destination__cta" href="#packages" aria-label="View details for Tokyo">View Details →</a>
+						</div>
+					</article>
+					<article class="destination reveal">
+						<div class="destination__media">
+							<img class="destination__img" src="https://images.unsplash.com/photo-1505764706515-aa95265c5abc?q=80&w=800&auto=format&fit=crop" alt="Santorini whitewashed buildings with blue domes overlooking the sea" width="800" height="600" loading="lazy" decoding="async" />
+						</div>
+						<div class="destination__body">
+							<div class="destination__title"><span>Santorini</span><span class="destination__price">from $1,049</span></div>
+							<p class="destination__text">Sunset vistas and Cycladic charm.</p>
+							<a class="destination__cta" href="#packages" aria-label="View details for Santorini">View Details →</a>
+						</div>
+					</article>
+					<article class="destination reveal">
+						<div class="destination__media">
+							<img class="destination__img" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=800&auto=format&fit=crop" alt="Dubai skyline with Burj Khalifa and modern architecture" width="800" height="600" loading="lazy" decoding="async" />
+						</div>
+						<div class="destination__body">
+							<div class="destination__title"><span>Dubai</span><span class="destination__price">from $979</span></div>
+							<p class="destination__text">Desert luxury meets future-forward design.</p>
+							<a class="destination__cta" href="#packages" aria-label="View details for Dubai">View Details →</a>
+						</div>
+					</article>
+					<article class="destination reveal">
+						<div class="destination__media">
+							<img class="destination__img" src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=800&auto=format&fit=crop" alt="Swiss Alps with snowy mountains and a tranquil lake" width="800" height="600" loading="lazy" decoding="async" />
+						</div>
+						<div class="destination__body">
+							<div class="destination__title"><span>Switzerland</span><span class="destination__price">from $1,199</span></div>
+							<p class="destination__text">Storybook scenery and alpine adventures.</p>
+							<a class="destination__cta" href="#packages" aria-label="View details for Switzerland">View Details →</a>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section id="packages" class="section" aria-labelledby="packages-title">
+			<div class="container">
+				<header class="section__head reveal">
+					<div class="section__eyebrow">Featured Packages</div>
+					<h2 class="section__title" id="packages-title">Curated for every kind of traveler</h2>
+					<p class="section__subtitle">Flexible durations, smart inclusions, and real value—no hidden costs.</p>
+				</header>
+				<div class="packages__grid">
+					<article class="package reveal" aria-label="Romantic Paris Escape">
+						<div class="package__head">
+							<h3 class="package__title">Romantic Paris Escape</h3>
+							<span class="package__badge">5 nights</span>
+						</div>
+						<div class="package__body">
+							<div class="package__meta">Flights + 4★ hotel + breakfast</div>
+							<ul class="package__list">
+								<li>Eiffel Tower priority access</li>
+								<li>Seine river cruise</li>
+								<li>Private walking tour</li>
+							</ul>
+							<div class="package__price"><span class="package__price-old">$1,299</span><span class="package__price-new">$1,049</span></div>
+						</div>
+						<div class="package__foot">
+							<span>Limited seats</span>
+							<a href="#booking" class="btn btn--primary btn--sm" aria-label="Book Romantic Paris Escape">Book Package</a>
+						</div>
+					</article>
+
+					<article class="package reveal" aria-label="Bali Wellness Retreat">
+						<div class="package__head">
+							<h3 class="package__title">Bali Wellness Retreat</h3>
+							<span class="package__badge">7 nights</span>
+						</div>
+						<div class="package__body">
+							<div class="package__meta">Flights + 5★ villa + daily spa</div>
+							<ul class="package__list">
+								<li>Yoga & meditation sessions</li>
+								<li>Ubud rice terrace tour</li>
+								<li>Sunset at Uluwatu</li>
+							</ul>
+							<div class="package__price"><span class="package__price-old">$1,599</span><span class="package__price-new">$1,299</span></div>
+						</div>
+						<div class="package__foot">
+							<span>Fully refundable</span>
+							<a href="#booking" class="btn btn--primary btn--sm" aria-label="Book Bali Wellness Retreat">Book Package</a>
+						</div>
+					</article>
+
+					<article class="package reveal" aria-label="Tokyo Explorer">
+						<div class="package__head">
+							<h3 class="package__title">Tokyo Explorer</h3>
+							<span class="package__badge">6 nights</span>
+						</div>
+						<div class="package__body">
+							<div class="package__meta">Flights + 4★ hotel + JR Pass</div>
+							<ul class="package__list">
+								<li>Tsukiji food tour</li>
+								<li>Day trip to Hakone</li>
+								<li>TeamLab Planets entry</li>
+							</ul>
+							<div class="package__price"><span class="package__price-old">$1,799</span><span class="package__price-new">$1,499</span></div>
+						</div>
+						<div class="package__foot">
+							<span>Great for first-timers</span>
+							<a href="#booking" class="btn btn--primary btn--sm" aria-label="Book Tokyo Explorer">Book Package</a>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section id="booking" class="section" aria-labelledby="booking-title">
+			<div class="container">
+				<header class="section__head reveal">
+					<div class="section__eyebrow">Booking</div>
+					<h2 class="section__title" id="booking-title">Plan your trip</h2>
+					<p class="section__subtitle">Tell us your preferences—we’ll tailor the rest.</p>
+				</header>
+				<form class="booking__form reveal" id="form" novalidate>
+					<div class="form__grid">
+						<div class="form__group">
+							<label class="form__label" for="name">Full name</label>
+							<input class="form__input" id="name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required aria-describedby="err-name" />
+							<span id="err-name" class="form__error" role="status" aria-live="polite"></span>
+						</div>
+						<div class="form__group">
+							<label class="form__label" for="email">Email</label>
+							<input class="form__input" id="email" name="email" type="email" placeholder="jane@example.com" autocomplete="email" required aria-describedby="err-email" />
+							<span id="err-email" class="form__error" role="status" aria-live="polite"></span>
+						</div>
+						<div class="form__group">
+							<label class="form__label" for="phone">Phone</label>
+							<input class="form__input" id="phone" name="phone" type="tel" placeholder="+1 555 123 4567" autocomplete="tel" required aria-describedby="err-phone" />
+							<span id="err-phone" class="form__error" role="status" aria-live="polite"></span>
+						</div>
+						<div class="form__group">
+							<label class="form__label" for="destination">Destination</label>
+							<select class="form__select" id="destination" name="destination" required aria-describedby="err-destination">
+								<option value="">Select a destination</option>
+								<option>Paris</option>
+								<option>Bali</option>
+								<option>Tokyo</option>
+								<option>Santorini</option>
+								<option>Dubai</option>
+								<option>Switzerland</option>
+							</select>
+							<span id="err-destination" class="form__error" role="status" aria-live="polite"></span>
+						</div>
+						<div class="form__group">
+							<label class="form__label" for="checkin">Check-in</label>
+							<input class="form__input" id="checkin" name="checkin" type="date" required aria-describedby="err-checkin" />
+							<span id="err-checkin" class="form__error" role="status" aria-live="polite"></span>
+						</div>
+						<div class="form__group">
+							<label class="form__label" for="checkout">Check-out</label>
+							<input class="form__input" id="checkout" name="checkout" type="date" required aria-describedby="err-checkout" />
+							<span id="err-checkout" class="form__error" role="status" aria-live="polite"></span>
+						</div>
+						<div class="form__group">
+							<label class="form__label" for="travelers">Travelers</label>
+							<input class="form__input" id="travelers" name="travelers" type="number" min="1" max="12" value="2" required aria-describedby="err-travelers" />
+							<span id="err-travelers" class="form__error" role="status" aria-live="polite"></span>
+						</div>
+						<div class="form__group">
+							<label class="form__label" for="notes">Notes</label>
+							<textarea class="form__textarea" id="notes" name="notes" rows="3" placeholder="Allergies, special requests, preferred airline…"></textarea>
+						</div>
+					</div>
+					<div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+						<button class="btn btn--primary" type="submit">Submit request</button>
+						<button class="btn btn--ghost" type="reset">Clear</button>
+					</div>
+					<div id="toast" class="toast" role="status" aria-live="polite">Thanks! Your request has been received.</div>
+				</form>
+			</div>
+		</section>
+
+		<section id="reviews" class="section" aria-labelledby="reviews-title">
+			<div class="container">
+				<header class="section__head reveal">
+					<div class="section__eyebrow">Social Proof</div>
+					<h2 class="section__title" id="reviews-title">What travelers say</h2>
+					<p class="section__subtitle">Real stories from people who explored with VoyageX.</p>
+				</header>
+
+				<div class="slider reveal" aria-roledescription="carousel" aria-label="Testimonials">
+					<div class="slider__track" id="slider-track">
+						<article class="slider__item" aria-label="Testimonial 1">
+							<div style="display:flex; gap:10px; align-items:center;">
+								<img class="avatar" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=128&auto=format&fit=crop" alt="Traveler portrait smiling" width="48" height="48" loading="lazy" decoding="async" />
+								<div><strong>Amelia R.</strong><div aria-label="Rating 5 out of 5">★★★★★</div></div>
+							</div>
+							<p style="margin-top:10px; color:var(--color-ink-600);">Everything was seamless—from booking to check-in. The Paris package was a dream!</p>
+						</article>
+						<article class="slider__item" aria-label="Testimonial 2">
+							<div style="display:flex; gap:10px; align-items:center;">
+								<img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=128&auto=format&fit=crop" alt="Traveler portrait with mountains behind" width="48" height="48" loading="lazy" decoding="async" />
+								<div><strong>Jordan K.</strong><div aria-label="Rating 5 out of 5">★★★★★</div></div>
+							</div>
+							<p style="margin-top:10px; color:var(--color-ink-600);">We loved the Bali wellness itinerary—exactly the reset we needed.</p>
+						</article>
+						<article class="slider__item" aria-label="Testimonial 3">
+							<div style="display:flex; gap:10px; align-items:center;">
+								<img class="avatar" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=128&auto=format&fit=crop" alt="Traveler portrait in city street" width="48" height="48" loading="lazy" decoding="async" />
+								<div><strong>Priya D.</strong><div aria-label="Rating 5 out of 5">★★★★★</div></div>
+							</div>
+							<p style="margin-top:10px; color:var(--color-ink-600);">24/7 support was a lifesaver when our flight changed. Five stars!</p>
+						</article>
+						<article class="slider__item" aria-label="Testimonial 4">
+							<div style="display:flex; gap:10px; align-items:center;">
+								<img class="avatar" src="https://images.unsplash.com/photo-1544006659-f0b21884ce1d?q=80&w=128&auto=format&fit=crop" alt="Traveler portrait in nature" width="48" height="48" loading="lazy" decoding="async" />
+								<div><strong>Leo M.</strong><div aria-label="Rating 4.9 out of 5">★★★★☆</div></div>
+							</div>
+							<p style="margin-top:10px; color:var(--color-ink-600);">Tokyo Explorer covered all the highlights, plus hidden gems.</p>
+						</article>
+					</div>
+					<div class="slider__controls">
+						<button class="btn btn--ghost btn--sm" id="prev" aria-label="Previous testimonial">←</button>
+						<button class="btn btn--ghost btn--sm" id="next" aria-label="Next testimonial">→</button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="faq" class="section" aria-labelledby="faq-title">
+			<div class="container">
+				<header class="section__head reveal">
+					<div class="section__eyebrow">FAQ</div>
+					<h2 class="section__title" id="faq-title">Answers to common questions</h2>
+					<p class="section__subtitle">Can’t find what you’re looking for? Our support team is here 24/7.</p>
+				</header>
+				<div class="faq__list" role="list">
+					<article class="faq__item reveal">
+						<button class="faq__button" aria-expanded="false" aria-controls="faq1"><span>Can I change or cancel my booking?</span><span class="faq__icon">⌄</span></button>
+						<div id="faq1" class="faq__panel" role="region" aria-hidden="true" aria-labelledby="faq1-label"><div class="faq__panel-inner" id="faq1-label">Yes, most bookings support free changes within 24h and flexible cancellation policies. Check your package details.</div></div>
+					</article>
+					<article class="faq__item reveal">
+						<button class="faq__button" aria-expanded="false" aria-controls="faq2"><span>Do you offer travel insurance?</span><span class="faq__icon">⌄</span></button>
+						<div id="faq2" class="faq__panel" role="region" aria-hidden="true" aria-labelledby="faq2-label"><div class="faq__panel-inner" id="faq2-label">We partner with trusted insurers. Add optional coverage during checkout for peace of mind.</div></div>
+					</article>
+					<article class="faq__item reveal">
+						<button class="faq__button" aria-expanded="false" aria-controls="faq3"><span>Are payments secure?</span><span class="faq__icon">⌄</span></button>
+						<div id="faq3" class="faq__panel" role="region" aria-hidden="true" aria-labelledby="faq3-label"><div class="faq__panel-inner" id="faq3-label">All payments are processed via PCI-DSS compliant providers with 3D Secure where applicable.</div></div>
+					</article>
+					<article class="faq__item reveal">
+						<button class="faq__button" aria-expanded="false" aria-controls="faq4"><span>Do you price match?</span><span class="faq__icon">⌄</span></button>
+						<div id="faq4" class="faq__panel" role="region" aria-hidden="true" aria-labelledby="faq4-label"><div class="faq__panel-inner" id="faq4-label">Yes. If you find a lower rate for the same itinerary, we’ll match it—terms apply.</div></div>
+					</article>
+					<article class="faq__item reveal">
+						<button class="faq__button" aria-expanded="false" aria-controls="faq5"><span>Can you help with visas?</span><span class="faq__icon">⌄</span></button>
+						<div id="faq5" class="faq__panel" role="region" aria-hidden="true" aria-labelledby="faq5-label"><div class="faq__panel-inner" id="faq5-label">Yes, our team can guide you through requirements and documents.</div></div>
+					</article>
+					<article class="faq__item reveal">
+						<button class="faq__button" aria-expanded="false" aria-controls="faq6"><span>Do you offer group discounts?</span><span class="faq__icon">⌄</span></button>
+						<div id="faq6" class="faq__panel" role="region" aria-hidden="true" aria-labelledby="faq6-label"><div class="faq__panel-inner" id="faq6-label">We provide special pricing for groups of 8+ travelers—contact us for a quote.</div></div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="section" aria-labelledby="newsletter-title">
+			<div class="container">
+				<div class="newsletter reveal">
+					<div>
+						<h2 class="section__title" id="newsletter-title" style="margin:0;">Get travel deals in your inbox</h2>
+						<p class="section__subtitle" style="margin:6px 0 0;">No spam—just inspiring itineraries and price drops.</p>
+					</div>
+					<form class="newsletter__form" id="newsletter-form">
+						<label class="sr-only" for="newsletter-email">Email</label>
+						<input id="newsletter-email" class="form__input" type="email" placeholder="you@example.com" required aria-describedby="newsletter-help" />
+						<button class="btn btn--primary">Subscribe</button>
+						<div id="newsletter-help" class="consent">By subscribing you agree to receive emails from VoyageX. Unsubscribe anytime.</div>
+					</form>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer section" aria-labelledby="footer-title">
+		<div class="container">
+			<div class="footer__grid">
+				<div>
+					<h2 class="footer__title" id="footer-title">VoyageX</h2>
+					<p>Plan, book, and travel with confidence. We turn dream trips into unforgettable memories.</p>
+					<p><a href="tel:+15551234567">Call us: +1 (555) 123-4567</a> · <a href="https://wa.me/15551234567" target="_blank" rel="noopener">WhatsApp</a></p>
+				</div>
+				<nav aria-label="Quick links">
+					<h3 class="footer__title">Quick Links</h3>
+					<ul role="list" style="padding:0; margin:0; display:grid; gap:6px;">
+						<li><a href="#destinations">Destinations</a></li>
+						<li><a href="#packages">Packages</a></li>
+						<li><a href="#booking">Booking</a></li>
+						<li><a href="#faq">FAQ</a></li>
+					</ul>
+				</nav>
+				<nav aria-label="Resources">
+					<h3 class="footer__title">Resources</h3>
+					<ul role="list" style="padding:0; margin:0; display:grid; gap:6px;">
+						<li><a href="#">Travel Guides</a></li>
+						<li><a href="#">Support</a></li>
+						<li><a href="#">Privacy</a></li>
+						<li><a href="#">Terms</a></li>
+					</ul>
+				</nav>
+				<nav aria-label="Social">
+					<h3 class="footer__title">Follow</h3>
+					<ul role="list" style="padding:0; margin:0; display:grid; gap:6px;">
+						<li><a href="#">Instagram</a></li>
+						<li><a href="#">Twitter</a></li>
+						<li><a href="#">Facebook</a></li>
+						<li><a href="#">YouTube</a></li>
+					</ul>
+				</nav>
+			</div>
+			<p style="margin-top:16px;">© <span id="year"></span> VoyageX. All rights reserved.</p>
+		</div>
+
+		<button class="btn btn--primary backtotop" id="backtotop" aria-label="Back to top">↑</button>
+	</footer>
+
+	<div id="cookie" class="cookie cookie--hide" role="dialog" aria-live="polite" aria-label="Cookie notice">
+		<div>We use essential cookies to enhance your experience. By continuing, you agree to our <a href="#" style="text-decoration:underline;">cookie policy</a>.</div>
+		<div style="display:flex; gap:8px;">
+			<button class="btn btn--ghost btn--sm" id="cookie-decline">Decline</button>
+			<button class="btn btn--primary btn--sm" id="cookie-accept">Accept</button>
+		</div>
+	</div>
+
+	<script>
+		// Utilities
+		const $ = (s, c = document) => c.querySelector(s);
+		const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+		const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		// On load: show hero animations and current year
+		document.addEventListener('DOMContentLoaded', () => {
+			document.body.classList.add('is-loaded');
+			$('#year').textContent = new Date().getFullYear();
+		});
+
+		// Sticky header shrink on scroll
+		const header = $('#header');
+		const backToTop = $('#backtotop');
+		const setHeader = () => {
+			const scrolled = window.scrollY > 10;
+			header.classList.toggle('header--solid', scrolled);
+			backToTop.classList.toggle('backtotop--show', window.scrollY > 600);
+		};
+		setHeader();
+		window.addEventListener('scroll', setHeader, { passive: true });
+
+		// Smooth scroll fallback for browsers without CSS smooth-scroll offset
+		$$('a[href^="#"]').forEach(a => {
+			a.addEventListener('click', e => {
+				const id = a.getAttribute('href');
+				if (!id || id === '#') return;
+				const target = document.querySelector(id);
+				if (!target) return;
+				e.preventDefault();
+				const y = target.getBoundingClientRect().top + window.pageYOffset - 62;
+				window.scrollTo({ top: y, behavior: prefersReduced ? 'auto' : 'smooth' });
+			});
+		});
+		$('#backtotop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' }));
+
+		// Reveal on scroll
+		const revealItems = $$('.reveal, .card, .destination, .package');
+		const revealObs = new IntersectionObserver((entries, obs) => {
+			entries.forEach(entry => {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('is-visible');
+					obs.unobserve(entry.target);
+				}
+			});
+		}, { threshold: 0.2, rootMargin: '40px' });
+		revealItems.forEach(el => revealObs.observe(el));
+
+		// Testimonials slider
+		const track = $('#slider-track');
+		const prev = $('#prev');
+		const next = $('#next');
+		let index = 0;
+		const slide = (dir) => {
+			const items = $$('.slider__item', track);
+			const visible = window.innerWidth >= 1200 ? 3 : (window.innerWidth >= 800 ? 2 : 1);
+			const maxIndex = Math.max(0, items.length - visible);
+			index = Math.min(maxIndex, Math.max(0, index + dir));
+			const width = track.clientWidth / visible;
+			track.style.transform = prefersReduced ? 'none' : `translateX(-${index * width}px)`;
+		};
+		prev.addEventListener('click', () => slide(-1));
+		next.addEventListener('click', () => slide(+1));
+		window.addEventListener('resize', () => slide(0));
+		slide(0);
+
+		// Booking form validation + toast
+		const form = $('#form');
+		const toast = $('#toast');
+		const errors = {
+			name: 'Please enter your full name.',
+			email: 'Please enter a valid email address.',
+			phone: 'Please enter a valid phone number.',
+			destination: 'Please select a destination.',
+			checkin: 'Please select a check-in date.',
+			checkout: 'Please select a check-out date.',
+			travelers: 'Please enter number of travelers (1–12).'
+		};
+		const setError = (id, msg = '') => {
+			const el = $(`#err-${id}`);
+			if (el) el.textContent = msg;
+		};
+		const validateField = (input) => {
+			const id = input.id;
+			let valid = input.checkValidity();
+			// Additional rules
+			if (id === 'checkout') {
+				const inDate = $('#checkin').valueAsDate;
+				const outDate = $('#checkout').valueAsDate;
+				if (inDate && outDate && outDate <= inDate) valid = false;
+			}
+			if (id === 'travelers') {
+				const n = Number(input.value);
+				if (!(n >= 1 && n <= 12)) valid = false;
+			}
+			setError(id, valid ? '' : errors[id]);
+			return valid;
+		};
+		$$('.form__input, .form__select, .form__textarea', form).forEach(inp => {
+			inp.addEventListener('input', () => validateField(inp));
+			inp.addEventListener('blur', () => validateField(inp));
+		});
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+			const inputs = $$('.form__input, .form__select', form);
+			const allValid = inputs.every(validateField);
+			if (!allValid) return;
+			// success toast
+			toast.classList.add('toast--show');
+			setTimeout(() => toast.classList.remove('toast--show'), 3500);
+			form.reset();
+		});
+
+		// FAQ accordion
+		$$('.faq__button').forEach(btn => {
+			const panel = document.getElementById(btn.getAttribute('aria-controls'));
+			btn.addEventListener('click', () => {
+				const expanded = btn.getAttribute('aria-expanded') === 'true';
+				btn.setAttribute('aria-expanded', String(!expanded));
+				panel.setAttribute('aria-hidden', String(expanded));
+			});
+		});
+
+		// Newsletter (client only)
+		$('#newsletter-form').addEventListener('submit', (e) => {
+			e.preventDefault();
+			const email = $('#newsletter-email').value.trim();
+			if (!email || !/.+@.+\..+/.test(email)) {
+				$('#newsletter-email').focus();
+				return;
+			}
+			const nToast = document.createElement('div');
+			nToast.className = 'toast toast--show';
+			nToast.role = 'status';
+			nToast.setAttribute('aria-live', 'polite');
+			nToast.textContent = 'Subscribed! Check your inbox to confirm.';
+			document.body.appendChild(nToast);
+			setTimeout(() => nToast.remove(), 3500);
+			e.target.reset();
+		});
+
+		// Cookie notice
+		const cookie = $('#cookie');
+		const KEY = 'vx_cookie_ok';
+		const showCookie = () => { if (!localStorage.getItem(KEY)) cookie.classList.remove('cookie--hide'); };
+		$('#cookie-accept').addEventListener('click', () => { localStorage.setItem(KEY, '1'); cookie.classList.add('cookie--hide'); });
+		$('#cookie-decline').addEventListener('click', () => { cookie.classList.add('cookie--hide'); });
+		showCookie();
+	</script>
+</body>
+</html>
